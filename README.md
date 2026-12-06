@@ -1,175 +1,80 @@
-# 💻 Personal Portfolio — Full-Stack Engineer & Technical Project Lead
+# Portfolio de Darío Giménez
 
-[![Live Demo](https://img.shields.io/badge/Production-daseg.vercel.app-00C7B7?logo=vercel&logoColor=white)](https://daseg.vercel.app)
-[![Framework](https://img.shields.io/badge/Framework-Next.js%2015.3%20(App%20Router)-black?logo=nextdotjs&logoColor=white)](#)
-[![UI Library](https://img.shields.io/badge/UI-React%2019%20%7C%20TypeScript%205-61DAFB?logo=react&logoColor=white)](#)
-[![Styling](https://img.shields.io/badge/Styling-Tailwind%20CSS%20v4-38B2AC?logo=tailwindcss&logoColor=white)](#)
-[![Animations](https://img.shields.io/badge/Animations-Framer%20Motion%2012-FF0055?logo=framer&logoColor=white)](#)
-[![Email API](https://img.shields.io/badge/Email-Resend%20API%20%7C%20Zod-black?logo=resend&logoColor=white)](#)
-[![Theme](https://img.shields.io/badge/Theming-Dark%20%2F%20Light%20(next--themes)-orange)](#)
+Sitio personal bilingüe (ES/EN) de Darío Sebastián Giménez, desarrollador full-stack y cofundador de [Folkode](https://www.folkode.com.ar). Muestra servicios para empresas, casos de clientes, proyectos, trayectoria y un formulario de contacto con backend propio.
 
-> Official personal web portfolio and digital curriculum vitae of **Darío Giménez (daseg)** — Full-Stack Software Engineer, Founder and Technical Project Lead at Folkode Group. Features a modern App Router architecture, responsive 3D parallax tilt interactions, high-performance image optimization (AVIF/WebP), a serverless transactional email contact pipeline via Resend, and dynamic multi-image project modal galleries.
->
-> 🌐 **Quick Navigation / Navegación Rápida:** [English Documentation](#-english-documentation) | [Documentación en Español](#-documentación-en-español)
+## Stack
 
----
+- **Next.js 16** (App Router, `output: "standalone"`), React 19, TypeScript
+- **Tailwind CSS 4** con tokens propios en `src/app/globals.css`
+- **next-intl** para ruteo por idioma: español en `/`, inglés en `/en` (rutas localizadas: `/proyectos/[slug]` ↔ `/en/projects/[slug]`)
+- **next-themes** para tema claro/oscuro (sigue al sistema por defecto)
+- **Zod** + **Resend** para el contacto (Server Action)
+- **Vitest** para tests
 
-## 🌐 English Documentation
-
-### 1. Executive Summary & Brand Positioning
-This portfolio represents the digital identity, software engineering credentials, and commercial project showcase of **Darío Giménez**. It is engineered to provide recruiters, technical directors, and international freelance clients with an interactive, high-performance overview of delivered solutions:
-
-- **Technical Profile:** Full-Stack developer with roots in industrial quality assurance and process optimization (ex-Roemmers chemical analyst turned software engineer), co-founder of the Argentine software factory **Folkode**.
-- **Delivered Projects Showcase:** Demonstrates real-world enterprise web systems, SaaS platforms, logistics platforms, and B2B e-commerce architectures (e.g., *Congreso UNaB*, *Luminova ERP*, *ANDET S.A.C.*, *Radio Go*, *Cesar Valls Propiedades*).
-- **Interactive Experience & CV:** Features a dedicated `/cv` page rendering a chronological timeline of professional experience, academic credentials, and soft skills, backed by one-click PDF downloading.
-- **Serverless Contact Engine:** Direct, spam-resilient contact channel validated by Zod and delivered via the Resend API.
-
----
-
-### 2. Architectural Highlights & UI Engineering
+## Estructura
 
 ```
-portafolio-daseg/
-├── public/
-│   ├── images/               # Logos, vector icons, profile pictures, WebP project galleries
-│   ├── projects/             # Organized assets for Luminova, Congreso, Andet, etc.
-│   └── cv-dario-gimenez.pdf  # Downloadable resume document
-├── src/
-│   ├── app/
-│   │   ├── api/send/route.ts # Serverless Edge route dispatching contact emails via Resend
-│   │   ├── cv/               # Dedicated CV page (Metadata, Timeline, PDF Download)
-│   │   ├── globals.css       # Tailwind CSS v4 design tokens, CSS variables, theme palettes
-│   │   ├── layout.tsx        # Root layout, Geist font injection, SEO metadata & OpenGraph
-│   │   ├── page.tsx          # Homepage composing Hero, Skills, Projects, and Contact
-│   │   ├── robots.ts         # Search engine crawler policies
-│   │   └── sitemap.ts        # Automated XML sitemap generation
-│   ├── components/
-│   │   ├── Hero.tsx          # Presentation banner with live availability pulse indicator
-│   │   ├── Skills.tsx        # 20+ categorized language and database technology badges
-│   │   ├── Projects.tsx      # Projects grid orchestrator
-│   │   ├── ProjectCard.tsx   # 3D interactive tilt cards with dynamic specular lighting
-│   │   ├── ProjectGalleryModal.tsx # Multi-section modal gallery with thumbnail navigation
-│   │   ├── Contact.tsx       # Asynchronous contact form powered by React Hook Form & Zod
-│   │   ├── Header.tsx        # Floating glassmorphism navigation pill
-│   │   └── ThemeToggle.tsx   # Client-side Dark/Light switch
-│   └── data/
-│       ├── cv.json / cvData.ts       # Structured resume data and TypeScript interfaces
-│       └── projectsData.ts   # Project metadata, tags, URLs, and image galleries
+src/
+  app/
+    [locale]/            páginas por idioma (home, proyectos/[slug], 404, imágenes OG)
+    sitemap.ts robots.ts icon.svg apple-icon.png
+  components/            secciones, header, flujo animado del hero, formulario
+  content/               TODO el texto del sitio: es.ts y en.ts (tipados por types.ts)
+  i18n/                  configuración de next-intl
+  lib/
+    contact/             esquema Zod, antispam, rate limit y envío de mail
+    seo.ts site.ts og.tsx
+  proxy.ts               detección de idioma y redirecciones (antes "middleware")
+public/
+  cv/                    CVs en PDF (ES y EN), exportados de Google Docs
+  work/                  capturas optimizadas en WebP (sin datos personales)
 ```
 
----
+## Editar contenido
 
-### 3. Core Technical Capabilities
+Todo el texto está en `src/content/es.ts` y `src/content/en.ts`. Cada proyecto es un objeto en `works`; el `slug` tiene que ser igual en los dos idiomas. Las imágenes van en `public/work/<slug>/` en WebP de hasta 1600 px de ancho.
 
-#### A. Interactive 3D Card Engine & Specular Reflection
-Project cards leverage `react-parallax-tilt` alongside custom CSS mouse-coordinate calculations:
-- Calculates relative cursor coordinates (`--x`, `--y`) on mouse movement.
-- Casts dynamic radial specular highlights across card borders and surfaces with hardware-accelerated transitions.
-- Dynamically loads modal galleries (`ProjectGalleryModal.tsx`) on demand using Next.js `dynamic()` imports to minimize initial bundle size.
+Reglas de contenido: datos defendibles (desarrollo profesional con clientes desde 2025, sin "Senior" ni métricas infladas). El proyecto de logística está bajo NDA: nunca nombrar al cliente ni mostrar capturas.
 
-#### B. Serverless Email Pipeline (`/api/send`)
-The contact section bypasses standard client-side mailto links in favor of an automated serverless API route:
-- **Validation Layer:** Enforces strict constraints using Zod schemas (`name >= 2 chars`, valid email format, `message >= 10 chars`).
-- **Resend SDK Integration:** Dispatches structured HTML emails to `dgimenez.developer@gmail.com` with configured `replyTo` fields for friction-free client responses.
-- **Error Handling:** Returns structured HTTP status codes (`400 Bad Request`, `500 Server Error`, `200 Success`) with contextual user notifications.
+## Desarrollo
 
-#### C. Performance, SEO & Core Web Vitals
-- **Image Optimization:** Utilizes `next/image` with AVIF and WebP transcoding, device-specific breakpoints (`640px` to `3840px`), and a 31-day cache TTL.
-- **Typography:** Self-hosted `Geist Sans` and `Geist Mono` font variables injected without external layout shift.
-- **Accessibility & SEO:** Dynamic XML sitemaps (`sitemap.ts`), strict crawling policies (`robots.ts`), and rich OpenGraph/Twitter card metadata.
-
----
-
-### 4. Technical Stack Specification
-
-| Layer / Library | Technology | Version | Purpose |
-| :--- | :--- | :--- | :--- |
-| **Framework** | Next.js (App Router) | `15.3.5` | SSR, Static Site Generation, and API Route endpoints |
-| **UI Library** | React | `19.0.0` | Declarative UI, hooks, and React 19 concurrent features |
-| **Language** | TypeScript | `^5.0.0` | Strict static typing across components and data layers |
-| **Styling Engine** | Tailwind CSS | `^4.0.0` | Modern utility-first stylesheet engine using CSS variables |
-| **Motion & Gestures**| Framer Motion | `^12.23.3` | Page load reveals, modal fades, and interactive transitions |
-| **3D Card Effects** | react-parallax-tilt | `^1.7.300`| Perspective 3D tilting and glare reflection on cards |
-| **Theming** | next-themes | `^0.4.6` | System-aware dark and light theme switching |
-| **Form Management** | React Hook Form + Zod | `^7.60` / `^4.0` | Client-side and server-side request schema validation |
-| **Email Service** | Resend API | `^4.6.0` | Serverless transactional email transmission |
-| **Hosting & CDN** | Vercel Platform | Edge Network | Global CDN caching and automated CI/CD branch deployments |
-
----
-
-### 5. Local Setup & Quick Start
-
-#### Prerequisites
-- Node.js 20+ installed.
-- npm, pnpm, or yarn package manager.
-- (Optional) A free API key from [Resend](https://resend.com) for local email testing.
-
-#### Installation & Execution
-```bash
-# 1. Clone the repository
-git clone https://github.com/dgimenezdeveloper/portafolio-daseg.git
-cd portafolio-daseg
-
-# 2. Install dependencies
-npm install
-
-# 3. Configure environment variables
-# Create a .env.local file in the project root:
-echo "RESEND_API_KEY=re_your_api_key_here" > .env.local
-
-# 4. Start development server with Turbopack
-npm run dev
-```
-
-Navigate to [http://localhost:3000](http://localhost:3000) to view the portfolio.
-
----
-
-## 🇪🇸 Documentación en Español
-
-### 1. Resumen Ejecutivo y Perfil Profesional
-Este repositorio aloja el portafolio web personal y currículum digital de **Darío Giménez**. Ha sido diseñado y programado para presentar ante empresas, reclutadores y clientes del exterior una vitrina interactiva, rápida y profesional:
-
-- **Perfil:** Desarrollador Full-Stack con sólida base en control de procesos industriales y calidad (analista técnico químico senior en Roemmers con experiencia en SAP), cofundador de la software factory **Folkode**.
-- **Vitrina de Proyectos Reales:** Demuestra la construcción de aplicaciones empresariales, sistemas ERP, plataformas para eventos masivos y tiendas electrónicas (*Congreso UNaB*, *Luminova ERP*, *ANDET S.A.C.*, *Radio Go*, *Cesar Valls Propiedades*).
-- **Currículum Vitae Digital (`/cv`):** Página interactiva con línea de tiempo animada que documenta experiencia laboral, formación universitaria y aptitudes profesionales, con botón de descarga del CV en PDF.
-- **Formulario de Contacto Serverless:** Canal de mensajería directo validado con Zod y transmitido mediante la API de Resend.
-
----
-
-### 2. Características de Arquitectura e Interfaz
-- **Efecto 3D Parallax Tilt:** Tarjetas de proyectos con inclinación tridimensional que calculan la posición del cursor en tiempo real para proyectar reflejos de luz.
-- **Galería Modal por Secciones:** Visualizador interactivo de capturas de pantalla de proyectos con soporte para navegación por teclado (flechas y Escape) y miniaturas.
-- **Optimización Web Extrema:** Calificación sobresaliente en Core Web Vitals gracias a la compresión nativa de imágenes (AVIF/WebP), carga diferida de modales y tipografía variable Vercel Geist.
-- **Modo Oscuro / Claro:** Conmutador accesible integrado con `next-themes` que respeta la preferencia del sistema operativo.
-
----
-
-### 3. Puesta en Marcha Local
+Con VS Code: **Reopen in Container** (`.devcontainer/`, Node LTS). Sin contenedor:
 
 ```bash
-# 1. Clonar el repositorio
-git clone https://github.com/dgimenezdeveloper/portafolio-daseg.git
-cd portafolio-daseg
-
-# 2. Instalar dependencias
-npm install
-
-# 3. Configurar API de Resend en .env.local
-echo "RESEND_API_KEY=tu_api_key_de_resend" > .env.local
-
-# 4. Iniciar servidor de desarrollo
-npm run dev
+cp .env.example .env.local
+npm ci
+npm run dev        # http://localhost:3000
+npm run lint && npm run typecheck && npm test
 ```
 
----
+Sin `RESEND_API_KEY`, en desarrollo el formulario imprime el mail en la consola en lugar de enviarlo.
 
-## 👤 Developer & Contact Information
+## Contacto y antispam
 
-- **Darío Giménez** — *Full-Stack Software Engineer & Folkode Project Lead*  
-  [Website / Portfolio](https://daseg.vercel.app) • [GitHub](https://github.com/dgimenezdeveloper) • [LinkedIn](https://www.linkedin.com/in/daseg/) • [Email](mailto:dgimenez.developer@gmail.com)
+- Validación con Zod en el servidor (los mensajes de error se muestran en el idioma del visitante).
+- Honeypot invisible + tiempo mínimo de llenado (2,5 s). A los bots se les responde "enviado" sin mandar nada.
+- Rate limit en memoria: 5 envíos cada 10 minutos por IP. Detrás de Nginx hace falta `proxy_set_header X-Real-IP $remote_addr;`. Si algún día corren varias réplicas, mover el límite a Redis.
+- El HTML del mail escapa todo lo que escribe el visitante.
+- El formulario funciona también sin JavaScript (Server Action con mejora progresiva).
 
----
+## SEO
 
-## 📄 License
-This project is open source and available under the **MIT License**.
+Metadata por página e idioma, `canonical` + `hreflang` (`es-AR`, `en`, `x-default`), imágenes Open Graph generadas en el build, JSON-LD `Person` + `ProfessionalService` (y `CreativeWork` en cada proyecto), `sitemap.xml` con alternativas de idioma y `robots.txt`. Definí `NEXT_PUBLIC_SITE_URL` con el dominio final **antes del build**.
+
+## Analítica
+
+Umami Cloud, sin cookies. Se activa con `NEXT_PUBLIC_UMAMI_WEBSITE_ID`. Eventos medidos con `data-umami-event`: clics en contacto, WhatsApp, email, LinkedIn, GitHub, descargas de CV y envío del formulario.
+
+## Producción (standalone)
+
+```bash
+npm run build
+cp -r public .next/standalone/ && cp -r .next/static .next/standalone/.next/
+cd .next/standalone && PORT=3000 HOSTNAME=0.0.0.0 node server.js
+```
+
+> **Importante:** arrancá el servidor standalone con `HOSTNAME=0.0.0.0` (dentro del contenedor). Con `HOSTNAME=127.0.0.1` las rutas con idioma entran en un bucle de redirecciones 307. Para no exponer el puerto, publicalo en el host como `127.0.0.1:<puerto>:3000` en docker-compose.
+
+## Licencias
+
+Tipografía Schibsted Grotesk bajo SIL Open Font License (`src/fonts/OFL-LICENSE.txt`).
