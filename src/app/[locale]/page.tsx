@@ -7,7 +7,6 @@ import { Cases } from "@/components/sections/Cases";
 import { Projects } from "@/components/sections/Projects";
 import { Stack } from "@/components/sections/Stack";
 import { Path } from "@/components/sections/Path";
-import { Education } from "@/components/sections/Education";
 import { Contact } from "@/components/sections/Contact";
 
 export default async function Home({ params }: { params: Promise<{ locale: Locale }> }) {
@@ -23,7 +22,6 @@ export default async function Home({ params }: { params: Promise<{ locale: Local
       <Projects t={t} />
       <Stack t={t} />
       <Path t={t} />
-      <Education t={t} />
       <Contact t={t} locale={locale} />
     </>
   );
