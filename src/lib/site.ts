@@ -1,5 +1,10 @@
+// Orden: variable explícita > dominio de producción de Vercel > localhost.
+const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || (vercelProd ? `https://${vercelProd}` : "http://localhost:3000");
+
 export const site = {
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/$/, ""),
+  url: siteUrl.replace(/\/$/, ""),
   name: "Darío Giménez",
   fullName: "Darío Sebastián Giménez",
   email: "dgimenez.developer@gmail.com",
