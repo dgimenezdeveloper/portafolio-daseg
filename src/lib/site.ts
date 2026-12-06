@@ -8,9 +8,9 @@ export const site = {
   name: "Darío Giménez",
   fullName: "Darío Sebastián Giménez",
   email: "dgimenez.developer@gmail.com",
-  // WhatsApp principal (el que más usa). El otro número figura en los CVs.
+  // Número personal (trabajo propio fuera de Folkode). El de Folkode es otro y no va acá.
   whatsapp: "5491169695436",
-  phoneCv: "+54 9 11 6219-3426",
+  phone: "+54 9 11 6969-5436",
   linkedin: "https://www.linkedin.com/in/daseg",
   github: "https://github.com/dgimenezdeveloper",
   folkode: "https://www.folkode.com.ar",

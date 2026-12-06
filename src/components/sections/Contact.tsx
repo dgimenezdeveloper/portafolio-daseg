@@ -7,7 +7,7 @@ import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon, WhatsAppIcon } from "
 export function Contact({ t, locale }: { t: Dict; locale: Locale }) {
   const c = t.contact;
   const direct = [
-    { href: whatsappLink(c.whatsappText), label: c.whatsappCta, detail: "+54 9 11 6969-5436", icon: WhatsAppIcon, event: "cta-whatsapp-contact", external: true },
+    { href: whatsappLink(c.whatsappText), label: c.whatsappCta, detail: site.phone, icon: WhatsAppIcon, event: "cta-whatsapp-contact", external: true },
     { href: `mailto:${site.email}`, label: c.emailCta, detail: site.email, icon: MailIcon, event: "cta-email", external: false },
     { href: site.linkedin, label: "LinkedIn", detail: "in/daseg", icon: LinkedInIcon, event: "cta-linkedin", external: true },
     { href: site.github, label: "GitHub", detail: "dgimenezdeveloper", icon: GitHubIcon, event: "cta-github", external: true },
