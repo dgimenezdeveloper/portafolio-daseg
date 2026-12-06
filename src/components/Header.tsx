@@ -1,77 +1,47 @@
-"use client";
+import { Link } from "@/i18n/navigation";
+import type { Dict } from "@/content";
+import { LogoMark } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
+import { LocaleSwitch } from "./LocaleSwitch";
+import { MobileMenu } from "./MobileMenu";
+import { HeaderBar } from "./HeaderBar";
 
-import Link from 'next/link';
-import { motion } from 'framer-motion';
-import Image from 'next/image';
-import ThemeToggle from './ThemeToggle';
+export function Header({ t }: { t: Dict }) {
+  const items = [
+    { hash: "servicios", label: t.nav.services },
+    { hash: "clientes", label: t.nav.cases },
+    { hash: "proyectos", label: t.nav.projects },
+    { hash: "stack", label: t.nav.stack },
+    { hash: "trayectoria", label: t.nav.path },
+    { hash: "contacto", label: t.nav.contact },
+  ];
 
-const headerVariants = {
-  hidden: { y: -40, opacity: 0 },
-  visible: {
-    y: 0,
-    opacity: 1,
-    transition: {
-      duration: 0.5,
-    }
-  }
-};
-
-export default function Header() {
   return (
-    <motion.header
-      className="fixed top-2 sm:top-4 left-1/2 z-20 w-[min(1100px,96%)] sm:w-[min(1100px,95%)] -translate-x-1/2 rounded-full border border-soft bg-surface/80 px-4 sm:px-6 py-2.5 sm:py-3 shadow-card backdrop-blur-xl"
-      variants={headerVariants}
-      initial="hidden"
-      animate="visible"
-      role="banner"
-    >
-      <div className="flex items-center justify-between gap-2 sm:gap-4">
-        <Link href="/" aria-label="Ir a la página principal" className="flex items-center gap-2 sm:gap-3">
-          <span className="relative flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full border border-soft bg-surface shadow-card-soft">
-            <Image
-              src="/images/logo/daseg-logo.png"
-              alt="Daseg logo - Portafolio de Darío Gimenez"
-              width={56}
-              height={56}
-              className="object-contain"
-              loading="eager"
-              quality={90}
-              priority
-            />
-          </span>
-          <div className="hidden flex-col sm:flex">
-            <span className="text-sm font-semibold text-primary">Darío Gimenez</span>
-            <span className="text-xs uppercase tracking-[0.3em] text-muted">Full stack</span>
-          </div>
+    <HeaderBar>
+      <div className="bar wrap relative flex h-16 items-center justify-between gap-4">
+        <Link href="/" className="group flex items-center gap-2.5 font-semibold">
+          <LogoMark size={28} className="text-endpoint transition-transform duration-300 group-hover:-rotate-6" />
+          <span>Darío Giménez</span>
         </Link>
-        <div className="flex items-center gap-3 sm:gap-4">
-          <nav className="hidden text-xs sm:text-sm font-semibold text-muted md:flex" aria-label="Navegación principal">
-            <ul className="flex items-center gap-3 sm:gap-4 lg:gap-5">
-              <li>
-                <Link href="/#habilidades" className="transition-colors hover:text-[var(--accent)]">
-                  Habilidades
+
+        <nav aria-label={t.nav.home === "Inicio" ? "Principal" : "Main"} className="hidden lg:block">
+          <ul className="flex items-center gap-7 text-[0.95rem] text-graphite">
+            {items.map((item) => (
+              <li key={item.hash}>
+                <Link href={{ pathname: "/", hash: item.hash }} data-section={item.hash} className="nav-link hover:text-ink">
+                  {item.label}
                 </Link>
               </li>
-              <li>
-                <Link href="/#proyectos" className="transition-colors hover:text-[var(--accent)]">
-                  Proyectos
-                </Link>
-              </li>
-              <li>
-                <Link href="/cv" className="transition-colors hover:text-[var(--accent)]">
-                  CV
-                </Link>
-              </li>
-              <li>
-                <Link href="/#contacto" className="transition-colors hover:text-[var(--accent)]">
-                  Contacto
-                </Link>
-              </li>
-            </ul>
-          </nav>
-          <ThemeToggle />
+            ))}
+          </ul>
+        </nav>
+
+        <div className="flex items-center gap-1">
+          <LocaleSwitch label={t.nav.language} otherName={t.nav.otherLocaleName} />
+          <ThemeToggle toLight={t.nav.theme.toLight} toDark={t.nav.theme.toDark} />
+          <MobileMenu items={items} openLabel={t.nav.menu} closeLabel={t.nav.close} />
         </div>
       </div>
-    </motion.header>
+    </HeaderBar>
   );
 }
