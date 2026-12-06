@@ -88,7 +88,7 @@ export function Flow({ t }: { t: Dict["flow"] }) {
               <span
                 aria-hidden="true"
                 className={[
-                  "relative z-10 mt-0.5 grid size-[1.375rem] shrink-0 place-items-center rounded-full border-2 bg-surface transition-colors duration-300",
+                  "flow-dot relative z-10 mt-0.5 grid size-[1.375rem] shrink-0 place-items-center rounded-full border-2 bg-surface transition-colors duration-300",
                   state === "active" ? "border-endpoint bg-endpoint" : state === "done" ? "border-endpoint" : "border-rule",
                 ].join(" ")}
               >

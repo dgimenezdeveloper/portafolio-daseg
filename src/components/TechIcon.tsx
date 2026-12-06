@@ -1,0 +1,86 @@
+import {
+  siCelery,
+  siCloudflare,
+  siDjango,
+  siDocker,
+  siExpress,
+  siFastapi,
+  siGit,
+  siGithub,
+  siGithubactions,
+  siJsonwebtokens,
+  siMinio,
+  siMysql,
+  siN8n,
+  siNextdotjs,
+  siNginx,
+  siNodedotjs,
+  siPostgresql,
+  siPrisma,
+  siPuppeteer,
+  siPytest,
+  siPython,
+  siPytorch,
+  siReact,
+  siReacthookform,
+  siRedis,
+  siSocketdotio,
+  siSqlalchemy,
+  siTailwindcss,
+  siTypescript,
+  siUbuntu,
+  siVite,
+  siVitest,
+  siWhatsapp,
+  siZod,
+  type SimpleIcon,
+} from "simple-icons";
+
+// Se busca por prefijo del nombre tal como figura en el contenido.
+const map: [string, SimpleIcon][] = [
+  ["React Hook Form", siReacthookform],
+  ["React", siReact],
+  ["Next.js", siNextdotjs],
+  ["TypeScript", siTypescript],
+  ["Vite", siVite],
+  ["Tailwind", siTailwindcss],
+  ["Zod", siZod],
+  ["Node.js", siNodedotjs],
+  ["Express", siExpress],
+  ["FastAPI", siFastapi],
+  ["Django", siDjango],
+  ["Celery", siCelery],
+  ["Redis", siRedis],
+  ["JWT", siJsonwebtokens],
+  ["Socket.io", siSocketdotio],
+  ["PostgreSQL", siPostgresql],
+  ["MySQL", siMysql],
+  ["Prisma", siPrisma],
+  ["SQLAlchemy", siSqlalchemy],
+  ["Docker", siDocker],
+  ["VPS Linux", siUbuntu],
+  ["Linux VPS", siUbuntu],
+  ["Nginx", siNginx],
+  ["GitHub Actions", siGithubactions],
+  ["GitHub Projects", siGithub],
+  ["GitFlow", siGit],
+  ["Cloudflare", siCloudflare],
+  ["MinIO", siMinio],
+  ["n8n", siN8n],
+  ["WhatsApp", siWhatsapp],
+  ["Puppeteer", siPuppeteer],
+  ["Vitest", siVitest],
+  ["Pytest", siPytest],
+  ["PyTorch", siPytorch],
+  ["Python", siPython],
+];
+
+export function TechIcon({ name, size = 15 }: { name: string; size?: number }) {
+  const icon = map.find(([k]) => name.startsWith(k))?.[1];
+  if (!icon) return null;
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+      <path d={icon.path} />
+    </svg>
+  );
+}

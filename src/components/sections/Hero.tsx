@@ -7,7 +7,14 @@ import { DownloadIcon, WhatsAppIcon } from "../Icons";
 
 export function Hero({ t, locale }: { t: Dict; locale: Locale }) {
   return (
-    <section aria-labelledby="hero-title" className="wrap grid gap-12 pt-12 pb-20 sm:pt-16 lg:grid-cols-12 lg:gap-10 lg:pt-20 lg:pb-28">
+    <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
+      <div aria-hidden="true" className="lab-grid absolute inset-0 -z-10" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-[8%] right-[-12%] -z-10 hidden size-[34rem] rounded-full opacity-50 blur-3xl lg:block"
+        style={{ background: "radial-gradient(circle, var(--glow), transparent 65%)" }}
+      />
+      <div className="wrap grid gap-12 pt-12 pb-20 sm:pt-16 lg:grid-cols-12 lg:gap-10 lg:pt-20 lg:pb-28">
       <div className="lg:col-span-7">
         <p className="flex items-center gap-3 text-graphite">
           <Image
@@ -57,6 +64,7 @@ export function Hero({ t, locale }: { t: Dict; locale: Locale }) {
 
       <div className="lg:col-span-5 lg:pt-14">
         <Flow t={t.flow} />
+      </div>
       </div>
     </section>
   );

@@ -1,4 +1,5 @@
 import type { Dict } from "@/content";
+import { TechIcon } from "../TechIcon";
 
 export function Stack({ t }: { t: Dict }) {
   return (
@@ -8,11 +9,20 @@ export function Stack({ t }: { t: Dict }) {
           <h2 id="stack-title" className="h2">{t.stack.title}</h2>
           <p className="mt-4 text-graphite">{t.stack.intro}</p>
         </div>
-        <dl className="record lg:col-span-8 sm:[grid-template-columns:minmax(7rem,12rem)_1fr]">
+        <dl className="lg:col-span-8">
           {t.stack.groups.map((g) => (
-            <div key={g.name} className="contents">
-              <dt>{g.name}</dt>
-              <dd>{g.items.join(", ")}</dd>
+            <div key={g.name} className="grid gap-3 border-t border-rule py-5 sm:grid-cols-[10rem_1fr] sm:gap-6">
+              <dt className="pt-1 text-[0.95rem] text-graphite">{g.name}</dt>
+              <dd>
+                <ul className="flex flex-wrap gap-2">
+                  {g.items.map((item) => (
+                    <li key={item} className="chip">
+                      <TechIcon name={item} />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </dd>
             </div>
           ))}
         </dl>

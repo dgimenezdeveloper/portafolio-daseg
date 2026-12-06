@@ -23,8 +23,12 @@ export function ContactForm({ t, validation, locale }: { t: Dict["contact"]["for
 
   if (state.status === "sent") {
     return (
-      <div ref={statusRef} tabIndex={-1} role="status" className="rounded-xl border border-rule bg-surface p-8">
-        <p className="h3">{t.sent}</p>
+      <div ref={statusRef} tabIndex={-1} role="status" className="frame p-8 sm:p-10">
+        <svg className="check-draw text-ok" width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+          <circle cx="28" cy="28" r="25" stroke="currentColor" strokeWidth="2.5" />
+          <path d="m17 29 7.5 7.5L39 21" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+        <p className="h3 mt-5">{t.sent}</p>
         <p className="mt-2 text-graphite">{t.sentBody}</p>
       </div>
     );

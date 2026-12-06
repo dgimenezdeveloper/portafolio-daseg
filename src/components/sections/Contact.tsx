@@ -14,7 +14,8 @@ export function Contact({ t, locale }: { t: Dict; locale: Locale }) {
   ];
 
   return (
-    <section id="contacto" aria-labelledby="contacto-title" className="border-t border-rule py-20 lg:py-28">
+    <section id="contacto" aria-labelledby="contacto-title" className="relative isolate overflow-hidden border-t border-rule py-20 lg:py-28">
+      <div aria-hidden="true" className="lab-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_70%_80%_at_25%_40%,#000_20%,transparent_75%)]" />
       <div className="wrap grid gap-14 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <h2 id="contacto-title" className="h2">{c.title}</h2>
