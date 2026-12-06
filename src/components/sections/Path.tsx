@@ -24,7 +24,26 @@ export function Path({ t }: { t: Dict }) {
           ))}
         </PathTimeline>
 
-        <p className="mt-12 max-w-3xl text-xl font-medium sm:text-2xl">{p.closing}</p>
+        <p className="font-display mt-12 max-w-4xl text-2xl leading-tight sm:text-3xl">{p.closing}</p>
+
+        <div className="mt-16 grid gap-6 border-t border-rule pt-8 lg:grid-cols-12">
+          <h3 className="text-[0.95rem] text-graphite lg:col-span-3">{t.education.title}</h3>
+          <ul className="grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:col-span-9">
+            {t.education.degrees.map((d) => (
+              <li key={d.name}>
+                <p className="font-semibold leading-snug">{d.name}</p>
+                <p className="text-[0.95rem] text-graphite">
+                  {d.place}
+                  {d.detail ? `. ${d.detail}` : ""}
+                </p>
+              </li>
+            ))}
+            <li>
+              <p className="font-semibold leading-snug">{t.education.languagesTitle}</p>
+              <p className="text-[0.95rem] text-graphite">{t.education.languages}</p>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
   );
