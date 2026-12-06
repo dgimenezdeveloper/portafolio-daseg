@@ -24,7 +24,7 @@ export function Projects({ t }: { t: Dict }) {
                 <Link
                   href={{ pathname: "/proyectos/[slug]", params: { slug: p.slug } }}
                   data-preview={i}
-                  className="group grid grid-cols-[4.5rem_1fr] gap-x-4 gap-y-2 py-6 transition-[padding] duration-300 md:grid-cols-12 md:items-baseline md:gap-x-8 md:hover:pl-3"
+                  className="group grid grid-cols-[4.5rem_1fr] gap-x-4 gap-y-2 py-6 transition-[padding] duration-300 md:grid-cols-12 md:items-center md:gap-x-8 md:py-8 md:hover:pl-4"
                 >
                   {/* Miniatura fija solo en mobile/táctil */}
                   <span className="row-span-3 self-start md:hidden" aria-hidden="true">
@@ -43,11 +43,11 @@ export function Projects({ t }: { t: Dict }) {
                       </span>
                     )}
                   </span>
-                  <span className="md:col-span-4">
-                    <span className="block text-xl font-semibold transition-colors group-hover:text-endpoint">{p.name}</span>
-                    <span className="block text-graphite">{p.what}</span>
+                  <span className="md:col-span-5">
+                    <span className="font-display block text-2xl leading-tight transition-colors group-hover:text-endpoint sm:text-[1.75rem]">{p.name}</span>
+                    <span className="mt-1 block text-graphite">{p.what}</span>
                   </span>
-                  <span className="text-[0.95rem] text-graphite md:col-span-5">{p.stack.join(", ")}</span>
+                  <span className="text-[0.95rem] text-graphite md:col-span-4">{p.stack.join(", ")}</span>
                   <span className="flex items-center justify-between gap-4 md:col-span-3 md:justify-end">
                     <StatusMark status={p.status} label={t.status[p.status]} />
                     <span className="tabular text-sm text-graphite">{p.period}</span>

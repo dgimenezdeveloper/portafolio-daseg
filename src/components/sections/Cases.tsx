@@ -21,7 +21,7 @@ export function Cases({ t, locale }: { t: Dict; locale: Locale }) {
             <Frame shot={featured.shots[0]} label={frameLabel(featured)} sizes="(min-width: 1024px) 680px, 100vw" />
           </div>
           <div className="lg:col-span-5">
-            <h3 className="text-3xl font-bold tracking-tight">{featured.name}</h3>
+            <h3 className="font-display text-3xl sm:text-4xl">{featured.name}</h3>
             <p className="mt-2 text-lg text-graphite">{featured.what}</p>
             <p className="mt-5">{featured.context}</p>
             <div className="mt-6">
@@ -50,7 +50,7 @@ export function Cases({ t, locale }: { t: Dict; locale: Locale }) {
                   imgClassName="aspect-[16/8.3] h-auto w-full object-cover object-top"
                 />
               )}
-              <h3 className="h3 mt-6">{w.name}</h3>
+              <h3 className="font-display mt-6 text-2xl">{w.name}</h3>
               <p className="mt-1 text-graphite">{w.nda ? `${w.what}. ${t.cases.nda}.` : w.what}</p>
               <div className="mt-5">
                 <WorkRecord work={w} t={t.record} status={t.status[w.status]} compact />

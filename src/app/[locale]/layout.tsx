@@ -21,14 +21,31 @@ const schibsted = localFont({
   fallback: ["ui-sans-serif", "system-ui", "Segoe UI", "Arial"],
 });
 
+const archivo = localFont({
+  src: "../../fonts/archivo-latin-standard-normal.woff2",
+  weight: "100 900",
+  style: "normal",
+  variable: "--font-archivo",
+  display: "swap",
+  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+});
+
+const jetbrains = localFont({
+  src: "../../fonts/jetbrains-mono-latin-wght-normal.woff2",
+  weight: "100 800",
+  variable: "--font-jetbrains",
+  display: "swap",
+  preload: false,
+});
+
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f2f4f1" },
-    { media: "(prefers-color-scheme: dark)", color: "#0f1a22" },
+    { media: "(prefers-color-scheme: light)", color: "#0a1821" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a1821" },
   ],
 };
 
@@ -73,7 +90,7 @@ export default async function LocaleLayout({
   const t = getDict(locale as Locale);
 
   return (
-    <html lang={locale === "es" ? "es-AR" : "en"} className={schibsted.variable} suppressHydrationWarning>
+    <html lang={locale === "es" ? "es-AR" : "en"} className={`${schibsted.variable} ${archivo.variable} ${jetbrains.variable}`} suppressHydrationWarning>
       <body>
         <a
           href="#main"

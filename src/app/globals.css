@@ -10,35 +10,35 @@
  */
 :root {
   --paper: #f2f4f1;
-  --surface: #fafbf9;
-  --ink: #14202b;
-  --graphite: #5b6670;
-  --rule: #d5dbd6;
+  --surface: #fbfcfa;
+  --surface-2: #e8ece8;
+  --ink: #0e1c26;
+  --graphite: #56626c;
+  --rule: #d3dad5;
   --endpoint: #c2185b;
   --endpoint-ink: #ffffff;
-  --endpoint-wash: #c2185b14;
+  --endpoint-wash: #c2185b17;
   --ok: #1d6b4f;
-  --surface-2: #eef1ee;
-  --grid: #14202b0d;
-  --shadow-frame: 0 1px 0 #ffffff inset, 0 1px 2px #14202b14, 0 24px 48px -28px #14202b59;
-  --glow: transparent;
+  --grid: #0e1c260f;
+  --shadow-frame: 0 1px 0 #ffffff inset, 0 1px 2px #0e1c2614, 0 30px 60px -32px #0e1c2666;
+  --glow: #c2185b40;
   color-scheme: light;
 }
 
 .dark {
-  --paper: #0f1a22;
-  --surface: #14222c;
-  --ink: #e8ece9;
-  --graphite: #9aa8b3;
-  --rule: #263642;
-  --endpoint: #f06292;
-  --endpoint-ink: #0f1a22;
-  --endpoint-wash: #f0629222;
-  --ok: #6cc6a1;
-  --surface-2: #1a2a35;
-  --grid: #e8ece90a;
-  --shadow-frame: 0 0 0 1px #ffffff0a, 0 1px 0 #ffffff12 inset, 0 30px 60px -30px #000000cc;
-  --glow: #f0629259;
+  --paper: #0a1821;
+  --surface: #0f2430;
+  --surface-2: #17323f;
+  --ink: #eaf0ee;
+  --graphite: #93a6b1;
+  --rule: #1f3a48;
+  --endpoint: #ff4d8d;
+  --endpoint-ink: #0a1821;
+  --endpoint-wash: #ff4d8d24;
+  --ok: #6cd3a8;
+  --grid: #eaf0ee0b;
+  --shadow-frame: 0 0 0 1px #ffffff0d, 0 1px 0 #ffffff14 inset, 0 40px 80px -40px #000000;
+  --glow: #ff4d8d66;
   color-scheme: dark;
 }
 
@@ -54,6 +54,8 @@
   --color-ok: var(--ok);
   --color-surface-2: var(--surface-2);
   --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), var(--font-schibsted), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SFMono-Regular", monospace;
 }
 
 @layer base {
@@ -101,21 +103,36 @@
     width: min(72rem, 100% - 2.5rem);
     margin-inline: auto;
   }
+  /* Archivo expandida: títulos con presencia de chapa industrial. */
+  .font-display {
+    font-family: var(--font-display);
+    font-stretch: 125%;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
   .display {
-    font-size: clamp(2.6rem, 6.4vw, 5rem);
-    line-height: 1;
-    font-weight: 700;
+    font-family: var(--font-display);
+    font-stretch: 125%;
+    font-weight: 800;
+    font-size: clamp(2.3rem, 4.9vw, 4.1rem);
+    line-height: 0.98;
     letter-spacing: -0.035em;
   }
   .h2 {
-    font-size: clamp(1.9rem, 3.6vw, 2.85rem);
-    line-height: 1.08;
-    font-weight: 700;
+    font-family: var(--font-display);
+    font-stretch: 125%;
+    font-weight: 800;
+    font-size: clamp(1.85rem, 4vw, 3.1rem);
+    line-height: 1.02;
+    letter-spacing: -0.03em;
   }
   .h3 {
     font-size: 1.3rem;
     line-height: 1.25;
     font-weight: 650;
+  }
+  .font-mono {
+    font-family: var(--font-mono);
   }
   .lede {
     font-size: clamp(1.125rem, 1.6vw, 1.3rem);
@@ -411,6 +428,124 @@
   }
 }
 
+/* Header: se compacta al bajar y marca la sección activa. */
+.site-header[data-scrolled="true"] {
+  box-shadow: 0 10px 30px -20px #00000040;
+}
+.site-header .bar {
+  transition: height 0.25s ease;
+}
+.site-header[data-scrolled="true"] .bar {
+  height: 3.5rem;
+}
+.nav-link {
+  position: relative;
+  transition: color 0.15s;
+}
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -0.55rem;
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--endpoint);
+  box-shadow: 0 0 10px var(--glow);
+  transform: translateX(-50%) scale(0);
+  transition: transform 0.25s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.nav-link[aria-current="true"] {
+  color: var(--ink);
+}
+.nav-link[aria-current="true"]::after {
+  transform: translateX(-50%) scale(1);
+}
+
+/* Trayectoria: el riel se "titula" de magenta según el scroll. */
+.path-progress {
+  transform-origin: top;
+  transform: scaleY(var(--p, 0));
+}
+@media (min-width: 768px) {
+  .path-progress {
+    transform-origin: left;
+    transform: scaleX(var(--p, 0));
+  }
+}
+.path-dot {
+  transition:
+    background-color 0.3s,
+    box-shadow 0.3s;
+}
+.path-dot[data-reached="true"] {
+  background: var(--endpoint);
+  box-shadow: 0 0 0 4px var(--endpoint-wash), 0 0 14px var(--glow);
+}
+
+/* Vista previa flotante de proyectos (solo puntero fino). */
+.project-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 40;
+  width: 22rem;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(var(--x, 0), var(--y, 0), 0) scale(0.96);
+  transition:
+    opacity 0.2s,
+    transform 0.12s ease-out;
+}
+.project-preview[data-visible="true"] {
+  opacity: 1;
+  transform: translate3d(var(--x, 0), var(--y, 0), 0) scale(1);
+}
+
+/* Check animado al enviar el formulario. */
+.check-draw circle,
+.check-draw path {
+  stroke-dasharray: 80;
+  stroke-dashoffset: 80;
+  animation: draw 0.6s cubic-bezier(0.3, 0.7, 0.2, 1) forwards;
+}
+.check-draw path {
+  animation-delay: 0.35s;
+}
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Cambio de tema: el nuevo tema se revela en círculo desde el botón. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-new(root) {
+  animation: theme-reveal 0.55s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 0));
+  }
+  to {
+    clip-path: circle(150vmax at var(--vt-x, 50%) var(--vt-y, 0));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+  }
+}
+
 /* Flujo del hero: el paso activo "vira" al color del punto final. */
 @keyframes endpoint-in {
   from {
@@ -428,6 +563,136 @@
     transition: transform 0.55s cubic-bezier(0.3, 0.7, 0.2, 1);
   }
 }
-.flow-step[data-active="true"] .flow-dot {
-  box-shadow: 0 0 0 4px var(--endpoint-wash), 0 0 16px var(--glow);
+
+
+
+/* ---------- Demo en vivo ---------- */
+.demo {
+  box-shadow: var(--shadow-frame);
+}
+.live-dot {
+  box-shadow: 0 0 0 0 var(--glow);
+  animation: live 1.8s ease-out infinite;
+}
+@keyframes live {
+  70% {
+    box-shadow: 0 0 0 7px transparent;
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+.demo-bar {
+  background: var(--graphite);
+  transition:
+    width 0.25s ease-out,
+    background-color 0.3s;
+}
+.demo-row[data-below="true"] .demo-bar {
+  background: var(--endpoint);
+  box-shadow: 0 0 12px var(--glow);
+}
+.demo-row[data-below="true"] .demo-pct {
+  color: var(--endpoint);
+}
+.demo-row {
+  transition: background-color 0.3s;
+}
+.demo-row[data-below="true"] {
+  background: linear-gradient(90deg, var(--endpoint-wash), transparent 70%);
+}
+.log-line {
+  animation: log-in 0.35s ease-out both;
+}
+@keyframes log-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.demo-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 1.5rem;
+  background: transparent;
+  cursor: pointer;
+}
+.demo-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--endpoint) var(--fill), var(--surface-2) var(--fill));
+}
+.demo-range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--endpoint) var(--fill), var(--surface-2) var(--fill));
+}
+.demo-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -8px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 3px solid var(--endpoint);
+  box-shadow: 0 0 0 6px var(--endpoint-wash);
+  transition: transform 0.15s;
+}
+.demo-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 3px solid var(--endpoint);
+  box-shadow: 0 0 0 6px var(--endpoint-wash);
+}
+.demo-range:active::-webkit-slider-thumb {
+  transform: scale(1.12);
+}
+
+/* ---------- Servicios en mosaico ---------- */
+.tile {
+  position: relative;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  background: var(--surface);
+  transition:
+    border-color 0.25s,
+    transform 0.25s;
+}
+.tile::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--endpoint), transparent 45%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.tile:hover::before {
+  opacity: 1;
+}
+
+/* ---------- Banda de contacto ---------- */
+.band {
+  background: var(--endpoint);
+  color: var(--endpoint-ink);
+}
+.band .band-link {
+  background:
+    linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
+  padding-bottom: 0.1em;
+  transition: opacity 0.2s;
+}
+.band .band-link:hover {
+  opacity: 0.75;
+}
+.band :focus-visible {
+  outline-color: var(--endpoint-ink);
 }
