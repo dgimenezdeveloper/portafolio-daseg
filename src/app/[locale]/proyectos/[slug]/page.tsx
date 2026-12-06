@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
@@ -9,6 +8,7 @@ import { alternatesFor, absolute, jsonLdString } from "@/lib/seo";
 import { site, whatsappLink } from "@/lib/site";
 import { WorkRecord } from "@/components/Work";
 import { LogisticsDiagram } from "@/components/LogisticsDiagram";
+import { Frame, frameLabel } from "@/components/Frame";
 import { ArrowLeftIcon, WhatsAppIcon } from "@/components/Icons";
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> };
@@ -103,21 +103,16 @@ export default async function WorkPage({ params }: Props) {
       )}
 
       {work.shots.length > 0 && (
-        <section className="mt-16 grid gap-8">
-          {work.shots.map((s, i) => (
-            <figure key={s.src}>
-              <div className="shot">
-                <Image
-                  src={s.src}
-                  alt={s.alt}
-                  width={s.width}
-                  height={s.height}
-                  sizes="(min-width: 1152px) 1152px, 100vw"
-                  priority={i === 0}
-                  className="h-auto w-full"
-                />
-              </div>
-              <figcaption className="mt-2 text-sm text-graphite">{s.alt}</figcaption>
+        <section className="mt-16 grid gap-x-8 gap-y-12 md:grid-cols-2">
+          {work.shots.map((shot, i) => (
+            <figure key={shot.src} className={i === 0 ? "md:col-span-2" : ""}>
+              <Frame
+                shot={shot}
+                label={frameLabel(work)}
+                sizes={i === 0 ? "(min-width: 1152px) 1152px, 100vw" : "(min-width: 768px) 560px, 100vw"}
+                priority={i === 0}
+              />
+              <figcaption className="mt-3 text-sm text-graphite">{shot.alt}</figcaption>
             </figure>
           ))}
         </section>

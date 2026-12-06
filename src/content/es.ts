@@ -323,6 +323,8 @@ export const es: Dict = {
         { src: "/work/allmart/tienda.webp", alt: "Portada de la tienda online de Allmart", width: 1600, height: 829 },
         { src: "/work/allmart/productos.webp", alt: "Back-office de Allmart: ficha de producto con stock y variantes", width: 1600, height: 778 },
         { src: "/work/allmart/dashboard.webp", alt: "Dashboard administrativo de Allmart con métricas de ventas", width: 1600, height: 458 },
+        { src: "/work/allmart/margenes.webp", alt: "Back-office de Allmart: proveedores con precio de venta, costo y margen por producto", width: 1296, height: 412 },
+        { src: "/work/allmart/categorias.webp", alt: "Back-office de Allmart: categorías del catálogo", width: 1600, height: 733 },
       ],
       links: { live: "https://allmartbazar.com.ar" },
       period: "2026",

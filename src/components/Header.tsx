@@ -4,6 +4,7 @@ import { LogoMark } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
 import { LocaleSwitch } from "./LocaleSwitch";
 import { MobileMenu } from "./MobileMenu";
+import { HeaderBar } from "./HeaderBar";
 
 export function Header({ t }: { t: Dict }) {
   const items = [
@@ -16,10 +17,10 @@ export function Header({ t }: { t: Dict }) {
   ];
 
   return (
-    <header className="sticky top-0 z-30 border-b border-rule bg-paper/90 backdrop-blur-md supports-[backdrop-filter]:bg-paper/80">
-      <div className="wrap relative flex h-16 items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2.5 font-semibold">
-          <LogoMark size={28} className="text-endpoint" />
+    <HeaderBar>
+      <div className="bar wrap relative flex h-16 items-center justify-between gap-4">
+        <Link href="/" className="group flex items-center gap-2.5 font-semibold">
+          <LogoMark size={28} className="text-endpoint transition-transform duration-300 group-hover:-rotate-6" />
           <span>Darío Giménez</span>
         </Link>
 
@@ -27,7 +28,7 @@ export function Header({ t }: { t: Dict }) {
           <ul className="flex items-center gap-7 text-[0.95rem] text-graphite">
             {items.map((item) => (
               <li key={item.hash}>
-                <Link href={{ pathname: "/", hash: item.hash }} className="transition-colors hover:text-ink">
+                <Link href={{ pathname: "/", hash: item.hash }} data-section={item.hash} className="nav-link hover:text-ink">
                   {item.label}
                 </Link>
               </li>
@@ -41,6 +42,6 @@ export function Header({ t }: { t: Dict }) {
           <MobileMenu items={items} openLabel={t.nav.menu} closeLabel={t.nav.close} />
         </div>
       </div>
-    </header>
+    </HeaderBar>
   );
 }

@@ -1,9 +1,9 @@
-import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import type { Dict } from "@/content";
 import type { Locale } from "@/i18n/routing";
 import { WorkRecord } from "../Work";
 import { LogisticsDiagram } from "../LogisticsDiagram";
+import { Frame, frameLabel } from "../Frame";
 
 export function Cases({ t, locale }: { t: Dict; locale: Locale }) {
   const clients = t.works.filter((w) => w.kind === "client");
@@ -18,16 +18,7 @@ export function Cases({ t, locale }: { t: Dict; locale: Locale }) {
         {/* Caso principal */}
         <article className="mt-12 grid gap-8 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
-            <div className="shot">
-              <Image
-                src={featured.shots[0].src}
-                alt={featured.shots[0].alt}
-                width={featured.shots[0].width}
-                height={featured.shots[0].height}
-                sizes="(min-width: 1024px) 680px, 100vw"
-                className="h-auto w-full"
-              />
-            </div>
+            <Frame shot={featured.shots[0]} label={frameLabel(featured)} sizes="(min-width: 1024px) 680px, 100vw" />
           </div>
           <div className="lg:col-span-5">
             <h3 className="text-3xl font-bold tracking-tight">{featured.name}</h3>
@@ -52,16 +43,12 @@ export function Cases({ t, locale }: { t: Dict; locale: Locale }) {
               {w.nda ? (
                 <LogisticsDiagram locale={locale} title={t.record.diagramTitle} />
               ) : (
-                <div className="shot">
-                  <Image
-                    src={w.shots[0].src}
-                    alt={w.shots[0].alt}
-                    width={w.shots[0].width}
-                    height={w.shots[0].height}
-                    sizes="(min-width: 1024px) 540px, 100vw"
-                    className="aspect-[16/8.3] h-auto w-full object-cover object-top"
-                  />
-                </div>
+                <Frame
+                  shot={w.shots[0]}
+                  label={frameLabel(w)}
+                  sizes="(min-width: 1024px) 540px, 100vw"
+                  imgClassName="aspect-[16/8.3] h-auto w-full object-cover object-top"
+                />
               )}
               <h3 className="h3 mt-6">{w.name}</h3>
               <p className="mt-1 text-graphite">{w.nda ? `${w.what}. ${t.cases.nda}.` : w.what}</p>

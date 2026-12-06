@@ -322,6 +322,8 @@ export const en: Dict = {
         { src: "/work/allmart/tienda.webp", alt: "Allmart online store home page", width: 1600, height: 829 },
         { src: "/work/allmart/productos.webp", alt: "Allmart back office: product record with stock and variants", width: 1600, height: 778 },
         { src: "/work/allmart/dashboard.webp", alt: "Allmart admin dashboard with sales metrics", width: 1600, height: 458 },
+        { src: "/work/allmart/margenes.webp", alt: "Allmart back office: suppliers with sale price, cost and margin per product", width: 1296, height: 412 },
+        { src: "/work/allmart/categorias.webp", alt: "Allmart back office: catalog categories", width: 1600, height: 733 },
       ],
       links: { live: "https://allmartbazar.com.ar" },
       period: "2026",
