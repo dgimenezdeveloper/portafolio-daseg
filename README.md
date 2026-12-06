@@ -7,7 +7,8 @@ Sitio personal bilingüe (ES/EN) de Darío Sebastián Giménez, desarrollador fu
 - **Next.js 16** (App Router, `output: "standalone"`), React 19, TypeScript
 - **Tailwind CSS 4** con tokens propios en `src/app/globals.css`
 - **next-intl** para ruteo por idioma: español en `/`, inglés en `/en` (rutas localizadas: `/proyectos/[slug]` ↔ `/en/projects/[slug]`)
-- **next-themes** para tema claro/oscuro (sigue al sistema por defecto)
+- **next-themes**: modo oscuro por defecto, con opción a claro
+- Tipografías self-hosted: Archivo (títulos, ancho expandido), Schibsted Grotesk (texto) y JetBrains Mono (solo el log de la demo)
 - **Zod** + **Resend** para el contacto (Server Action)
 - **Vitest** para tests
 
@@ -29,6 +30,14 @@ public/
   cv/                    CVs en PDF (ES y EN), exportados de Google Docs
   work/                  capturas optimizadas en WebP (sin datos personales)
 ```
+
+## Demo en vivo del hero
+
+`src/components/MarginDemo.tsx` reproduce la lógica de MargenX con datos de ejemplo: al subir el precio de un insumo se recalculan en cascada solo las recetas que lo usan, y las que caen debajo del margen mínimo (30 %) disparan la alerta, como el webhook de n8n del producto real. Se reproduce sola una vez cuando el navegador queda libre después de cargar; con "reducir movimiento" no se anima. Es accesible por teclado y anuncia las alertas a lectores de pantalla.
+
+## Íconos del stack
+
+Salen de un sprite externo (`public/stack-icons.svg`) para no inflar el HTML. Si cambia la lista del stack: `npm run icons`.
 
 ## Editar contenido
 
@@ -77,4 +86,4 @@ cd .next/standalone && PORT=3000 HOSTNAME=0.0.0.0 node server.js
 
 ## Licencias
 
-Tipografía Schibsted Grotesk bajo SIL Open Font License (`src/fonts/OFL-LICENSE.txt`).
+Schibsted Grotesk, Archivo y JetBrains Mono bajo SIL Open Font License (`src/fonts/OFL-LICENSE*.txt`). Íconos de [Simple Icons](https://simpleicons.org) (CC0).
