@@ -1,15 +1,32 @@
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
+
+const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
+
+const securityHeaders = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "X-Frame-Options", value: "DENY" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+];
 
 const nextConfig: NextConfig = {
+  output: "standalone",
+  poweredByHeader: false,
   images: {
-    formats: ['image/avif', 'image/webp'],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
-    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
-    minimumCacheTTL: 2678400, // 31 días
-    qualities: [50, 75, 90], // Permite diferentes calidades de imagen
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 2678400,
   },
-  // Comprimir respuestas del servidor
-  compress: true,
+  async headers() {
+    return [{ source: "/:path*", headers: securityHeaders }];
+  },
+  async redirects() {
+    return [
+      { source: "/cv", destination: "/#trayectoria", permanent: true },
+      { source: "/en/cv", destination: "/en#trayectoria", permanent: true },
+      { source: "/cv-dario-gimenez.pdf", destination: "/cv/dario-gimenez-cv-es.pdf", permanent: true },
+    ];
+  },
 };
 
-export default nextConfig;
+export default withNextIntl(nextConfig);
