@@ -24,8 +24,8 @@ export const es: Dict = {
   },
   hero: {
     intro: "Darío Giménez, desarrollador full-stack en Buenos Aires",
-    title: "Desarrollo los sistemas con los que tu negocio trabaja todos los días.",
-    lede: "Gestión, stock, ventas, turnos y WhatsApp en un sistema pensado para tu operación. Lo diseño, lo programo y lo dejo funcionando en producción, junto al equipo de Folkode.",
+    title: "Hago el software con el que opera tu negocio.",
+    lede: "Sistemas de gestión, e-commerce y automatizaciones con WhatsApp, hechos a medida y funcionando en producción. Los diseño, los programo y los mantengo junto al equipo de Folkode.",
     cta: { contact: "Contame tu proyecto", whatsapp: "Escribime por WhatsApp", cv: "Descargar CV" },
     facts: [
       { label: "Hoy", value: "Cofundador, Tech Lead y Scrum Master en Folkode" },
@@ -34,44 +34,28 @@ export const es: Dict = {
     ],
     photoAlt: "Darío Giménez",
   },
-  flow: {
-    label: "Cómo funciona por dentro",
-    pause: "Pausar animación",
-    play: "Reanudar animación",
-    next: "Ver otro ejemplo",
-    viewCase: "Ver el caso",
-    cases: [
-      {
-        title: "Un socio llega a El Arca Gym",
-        slug: "el-arca-gym",
-        steps: [
-          { label: "Escanea el QR en la entrada", tech: "React" },
-          { label: "Se valida que esté en el gimnasio", tech: "Geolocalización" },
-          { label: "Queda registrada la asistencia", tech: "Express + PostgreSQL" },
-          { label: "El panel muestra su membresía al día", tech: "Socket.io" },
-        ],
-      },
-      {
-        title: "Sube el precio de un insumo en MargenX",
-        slug: "margenx",
-        steps: [
-          { label: "Se carga el nuevo precio", tech: "React" },
-          { label: "Se recalcula el costo de cada receta", tech: "Express + Prisma" },
-          { label: "Se detecta un margen por debajo del mínimo", tech: "PostgreSQL" },
-          { label: "Llega la alerta por Telegram y email", tech: "n8n" },
-        ],
-      },
-      {
-        title: "Un cliente pide turno por WhatsApp con Pymio",
-        slug: "pymio",
-        steps: [
-          { label: "Escribe al número del negocio", tech: "WhatsApp Cloud API" },
-          { label: "El bot ofrece los horarios libres", tech: "FastAPI" },
-          { label: "El turno se agenda en el calendario", tech: "Google Calendar" },
-          { label: "Recibe un recordatorio antes de ir", tech: "Celery + Redis" },
-        ],
-      },
-    ],
+  demo: {
+    badge: "Demo en vivo",
+    sample: "Datos de ejemplo",
+    intro: "Mové el precio de un insumo y mirá cómo reacciona un sistema que construí.",
+    sliderLabel: "Aumento de la carne picada",
+    sliderHint: "Arrastrá para simular una suba del proveedor",
+    cols: { recipe: "Receta", cost: "Costo", price: "Precio", margin: "Margen" },
+    recipes: ["Hamburguesa doble", "Hamburguesa simple", "Papas con cheddar"],
+    minMargin: "mínimo",
+    unaffected: "no usa carne",
+    summary: "{n} de 3 recetas recalculadas en {ms} ms",
+    logTitle: "Eventos",
+    log: {
+      patch: "PATCH /api/insumos/carne-picada 200",
+      recalc: "recálculo en cascada: {n} recetas",
+      below: "{recipe}: margen {m} < {min}",
+      alert: "n8n: alerta por Telegram y email",
+      ok: "todas las recetas sobre el mínimo",
+    },
+    alertLive: "Alerta: {recipe} quedó con margen {m}, debajo del mínimo de {min}.",
+    reset: "Restablecer",
+    viewCase: "Ver el caso MargenX",
   },
   services: {
     title: "Qué puedo hacer por tu empresa",

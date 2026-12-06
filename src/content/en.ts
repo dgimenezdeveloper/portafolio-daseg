@@ -24,8 +24,8 @@ export const en: Dict = {
   },
   hero: {
     intro: "Darío Giménez, full-stack developer in Buenos Aires",
-    title: "I build the systems your business runs on every day.",
-    lede: "Operations, inventory, sales, bookings and WhatsApp in one system shaped around how you work. I design it, build it and keep it running in production, together with the Folkode team.",
+    title: "I build the software your business runs on.",
+    lede: "Custom operations software, e-commerce and WhatsApp automation, running in production. I design, build and maintain them together with the Folkode team.",
     cta: { contact: "Tell me about your project", whatsapp: "Message me on WhatsApp", cv: "Download resume" },
     facts: [
       { label: "Now", value: "Co-founder, Tech Lead and Scrum Master at Folkode" },
@@ -34,44 +34,28 @@ export const en: Dict = {
     ],
     photoAlt: "Darío Giménez",
   },
-  flow: {
-    label: "How it works under the hood",
-    pause: "Pause animation",
-    play: "Resume animation",
-    next: "Show another example",
-    viewCase: "See the case",
-    cases: [
-      {
-        title: "A member walks into El Arca Gym",
-        slug: "el-arca-gym",
-        steps: [
-          { label: "Scans the QR code at the door", tech: "React" },
-          { label: "Their location is checked against the gym", tech: "Geolocation" },
-          { label: "Attendance is recorded", tech: "Express + PostgreSQL" },
-          { label: "The dashboard shows their membership is current", tech: "Socket.io" },
-        ],
-      },
-      {
-        title: "An ingredient gets more expensive in MargenX",
-        slug: "margenx",
-        steps: [
-          { label: "The new price is entered", tech: "React" },
-          { label: "Every recipe's cost is recalculated", tech: "Express + Prisma" },
-          { label: "A margin below the minimum is detected", tech: "PostgreSQL" },
-          { label: "An alert goes out by Telegram and email", tech: "n8n" },
-        ],
-      },
-      {
-        title: "A customer books on WhatsApp with Pymio",
-        slug: "pymio",
-        steps: [
-          { label: "They message the business number", tech: "WhatsApp Cloud API" },
-          { label: "The bot offers open time slots", tech: "FastAPI" },
-          { label: "The booking lands in the calendar", tech: "Google Calendar" },
-          { label: "They get a reminder before the visit", tech: "Celery + Redis" },
-        ],
-      },
-    ],
+  demo: {
+    badge: "Live demo",
+    sample: "Sample data",
+    intro: "Move an ingredient price and watch how a system I built reacts.",
+    sliderLabel: "Ground beef price increase",
+    sliderHint: "Drag to simulate a supplier price hike",
+    cols: { recipe: "Recipe", cost: "Cost", price: "Price", margin: "Margin" },
+    recipes: ["Double burger", "Single burger", "Cheese fries"],
+    minMargin: "minimum",
+    unaffected: "no beef",
+    summary: "{n} of 3 recipes recalculated in {ms} ms",
+    logTitle: "Events",
+    log: {
+      patch: "PATCH /api/ingredients/ground-beef 200",
+      recalc: "cascading recalculation: {n} recipes",
+      below: "{recipe}: margin {m} < {min}",
+      alert: "n8n: Telegram and email alert",
+      ok: "all recipes above the minimum",
+    },
+    alertLive: "Alert: {recipe} dropped to a {m} margin, below the {min} minimum.",
+    reset: "Reset",
+    viewCase: "See the MargenX case",
   },
   services: {
     title: "What I can build for your company",

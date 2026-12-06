@@ -36,12 +36,6 @@ export interface Work {
   period: string;
 }
 
-export interface FlowCase {
-  title: string;
-  slug: WorkSlug;
-  steps: { label: string; tech: string }[];
-}
-
 export interface Dict {
   meta: { title: string; description: string; ogAlt: string };
   skip: string;
@@ -67,13 +61,22 @@ export interface Dict {
     facts: { label: string; value: string }[];
     photoAlt: string;
   };
-  flow: {
-    label: string;
-    pause: string;
-    play: string;
-    next: string;
+  demo: {
+    badge: string;
+    sample: string;
+    intro: string;
+    sliderLabel: string;
+    sliderHint: string;
+    cols: { recipe: string; cost: string; price: string; margin: string };
+    recipes: [string, string, string];
+    minMargin: string;
+    unaffected: string;
+    summary: string;
+    logTitle: string;
+    log: { patch: string; recalc: string; below: string; alert: string; ok: string };
+    alertLive: string;
+    reset: string;
     viewCase: string;
-    cases: FlowCase[];
   };
   services: {
     title: string;
