@@ -12,7 +12,7 @@ set -u
 
 root="$(git rev-parse --show-toplevel)"
 cd -- "$root" || exit 1
-state="$(git rev-parse --git-path smoke-prod)"
+state="$(cd -- "$(git rev-parse --git-path smoke-prod | xargs dirname)" && pwd)/smoke-prod"
 mkdir -p "$state"
 
 SITE_URL="${SITE_URL:-https://portafolio-daseg.vercel.app}"
@@ -75,9 +75,19 @@ check() {
   expect_status /en/projects/no-existe 404
   expect_status /sitemap.xml 200
   expect_status /robots.txt 200
-  expect_status /opengraph-image 200
+  # Las OG del idioma por defecto viven en /es/... (el proxy las excluye de la reescritura).
+  expect_status /es/opengraph-image 200
   expect_status /en/opengraph-image 200
-  expect_status /proyectos/margenx/opengraph-image 200
+  expect_status /es/proyectos/margenx/opengraph-image 200
+  # Ojo: Next sirve la OG en la ruta interna, sin localizar (/en/proyectos/..., no /en/projects/...).
+  expect_status /en/proyectos/margenx/opengraph-image 200
+
+  # Las og:image que anuncian las páginas tienen que responder (sacando el dominio del build).
+  local page og
+  for page in / /en /proyectos/margenx /en/projects/margenx; do
+    og="$(curl -s -L "$base$page" | grep -oE 'property="og:image" content="[^"]+' | sed -E 's#.*content="https?://[^/]+##')"
+    if [ -n "$og" ]; then expect_status "$og" 200; else fail "$page no tiene og:image"; fi
+  done
   expect_status /stack-icons.svg 200
   expect_status /cv/dario-gimenez-cv-es.pdf 200
 
@@ -96,9 +106,10 @@ check() {
   expect_body /robots.txt "$site/sitemap.xml"
 
   # Contenido que no tiene que aparecer.
-  local page
+  local body
   for page in / /en /proyectos/allmart /en/projects/allmart /sitemap.xml; do
-    if curl -s -L --max-redirs 5 "$base$page" | grep -qiE 'allmartbazar|congreso|UNaB Logistics'; then
+    body="$(curl -sf -L --max-redirs 5 "$base$page")" || { fail "$page no respondió"; continue; }
+    if printf '%s' "$body" | grep -qiE 'allmartbazar|congreso|UNaB Logistics'; then
       fail "$page menciona allmartbazar o el Congreso"
     else
       pass "$page sin allmartbazar ni el Congreso"
@@ -129,7 +140,12 @@ start() {
   local port
   port="$(free_port)" || { echo "No hay puertos libres entre 3040 y 3099"; exit 1; }
   # HOSTNAME=0.0.0.0 como en el contenedor: con 127.0.0.1 hay bucle de 307 en las rutas con idioma.
-  ( cd .next/standalone && PORT="$port" HOSTNAME=0.0.0.0 nohup node server.js > "$state/server.log" 2>&1 & echo $! > "$state/pid" )
+  # setsid + </dev/null: que el servidor no herede la terminal (si no, el script nunca devuelve el control).
+  (
+    cd .next/standalone || exit 1
+    PORT="$port" HOSTNAME=0.0.0.0 setsid node server.js </dev/null >"$state/server.log" 2>&1 &
+    echo $! >"$state/pid"
+  )
   echo "$port" > "$state/port"
   echo "$SITE_URL" > "$state/site_url"
 
