@@ -1,5 +1,5 @@
 export type WorkSlug =
-  "el-arca-gym" | "plataforma-logistica" | "allmart" | "margenx" | "pymio" | "luminova" | "eurosat-ai-lab";
+  "el-arca-gym" | "plataforma-logistica" | "allmart" | "gymflow" | "margenx" | "pymio" | "luminova" | "eurosat-ai-lab";
 
 export type WorkStatus = "production" | "ongoing" | "paused" | "delivered" | "product" | "research";
 
@@ -76,6 +76,9 @@ export interface Dict {
     title: string;
     intro: string;
     items: { title: string; body: string; example: string }[];
+    /** Para quién trabajo: las mismas tres ofertas que el perfil de LinkedIn. */
+    audienceTitle: string;
+    audiences: { title: string; body: string }[];
     processTitle: string;
     process: { title: string; body: string }[];
   };

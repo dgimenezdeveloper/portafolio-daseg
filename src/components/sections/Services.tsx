@@ -23,6 +23,18 @@ export function Services({ t }: { t: Dict }) {
         </ul>
 
         <div className="mt-16 grid gap-8 lg:grid-cols-12">
+          <h3 className="font-display text-2xl lg:col-span-3">{s.audienceTitle}</h3>
+          <ul className="grid gap-6 sm:grid-cols-3 lg:col-span-9">
+            {s.audiences.map((a) => (
+              <li key={a.title} className="border-rule border-t pt-5">
+                <p className="font-medium">{a.title}</p>
+                <p className="text-graphite mt-1 text-[0.95rem]">{a.body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="mt-16 grid gap-8 lg:grid-cols-12">
           <h3 className="font-display text-2xl lg:col-span-3">{s.processTitle}</h3>
           <ol className="grid gap-6 sm:grid-cols-2 lg:col-span-9 lg:grid-cols-4">
             {s.process.map((p, i) => (

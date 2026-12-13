@@ -84,6 +84,21 @@ export const en: Dict = {
         example: "Like Folkode's own infrastructure",
       },
     ],
+    audienceTitle: "Who I work with",
+    audiences: [
+      {
+        title: "Companies and remote teams",
+        body: "I join your team as a full-stack developer or Tech Lead.",
+      },
+      {
+        title: "Small businesses, gyms and restaurants",
+        body: "Custom systems and n8n automation for bookings, payments, stock and WhatsApp reminders that take manual work off your plate.",
+      },
+      {
+        title: "Agencies without a tech team",
+        body: "White-label web and backend development, delivered under your agency's name.",
+      },
+    ],
     processTitle: "How we work",
     process: [
       { title: "Discovery", body: "I learn how your business runs today and what is slowing it down." },
@@ -214,7 +229,8 @@ export const en: Dict = {
   },
   contact: {
     title: "Tell me what your business needs",
-    intro: "I answer every message myself. For a faster reply, message me on WhatsApp.",
+    intro:
+      "If your business loses hours to spreadsheets or repetitive tasks, write to me and we'll go over it in a 15-minute call. I answer every message myself; for a faster reply, message me on WhatsApp.",
     form: {
       name: "Name",
       email: "Email",
@@ -222,7 +238,7 @@ export const en: Dict = {
       optional: "optional",
       topic: "What are you looking for?",
       topics: [
-        { value: "project", label: "A system or website for my company" },
+        { value: "project", label: "A system or website for my company or agency" },
         { value: "hire", label: "Hiring you or adding you to my team" },
         { value: "other", label: "Something else" },
       ],
@@ -279,7 +295,7 @@ export const en: Dict = {
         "Workout and nutrition plans exported to PDF",
         "Role-based access for admins and trainers",
       ],
-      next: "It is now evolving into a white-label multi-tenant SaaS for other gyms.",
+      next: "It is now evolving into GymFlow, a white-label SaaS for other gyms.",
       stack: [
         "React 19",
         "TypeScript",
@@ -368,6 +384,36 @@ export const en: Dict = {
         },
       ],
       period: "2026",
+    },
+    {
+      slug: "gymflow",
+      kind: "project",
+      name: "GymFlow",
+      what: "Gym management SaaS, branded for each gym",
+      context:
+        "The El Arca Gym system becomes a product other gyms use under their own brand, each with its data isolated.",
+      status: "ongoing",
+      role: "Tech Lead and full-stack development with the Folkode team",
+      built: [
+        "Per-gym isolation in every table, with an automatic filter on each query",
+        "Branding, rules and membership status configurable per gym",
+        "Per-gym access QR code with a signed token",
+        "Permissions read from the database and a single superadmin",
+        "Typecheck and database-backed tests on every PR",
+      ],
+      stack: [
+        "React",
+        "TypeScript",
+        "Node.js",
+        "Express",
+        "Prisma",
+        "PostgreSQL",
+        "Socket.io",
+        "Docker",
+        "GitHub Actions",
+      ],
+      shots: [],
+      period: "2026 – present",
     },
     {
       slug: "margenx",
