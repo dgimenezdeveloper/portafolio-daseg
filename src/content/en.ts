@@ -24,7 +24,7 @@ export const en: Dict = {
   },
   hero: {
     intro: "Darío Giménez, full-stack developer in Buenos Aires",
-    title: "I build the software your business runs on.",
+    title: "I build the software your business runs on",
     lede: "Custom operations software, e-commerce and WhatsApp automation, running in production. I design, build and maintain them together with the Folkode team.",
     cta: { contact: "Tell me about your project", whatsapp: "Message me on WhatsApp", cv: "Download resume" },
     facts: [
@@ -37,7 +37,7 @@ export const en: Dict = {
   demo: {
     badge: "Live demo",
     sample: "Sample data",
-    intro: "Move an ingredient price and watch how a system I built reacts.",
+    intro: "Move an ingredient price and watch how a system I built reacts",
     sliderLabel: "Ground beef price increase",
     sliderHint: "Drag to simulate a supplier price hike",
     cols: { recipe: "Recipe", cost: "Cost", price: "Price", margin: "Margin" },
@@ -93,7 +93,7 @@ export const en: Dict = {
   },
   cases: {
     title: "Clients",
-    intro: "Systems built for real businesses.",
+    intro: "Systems built for real businesses",
     nda: "Client under NDA",
     readMore: "Read the full case",
   },
@@ -182,7 +182,7 @@ export const en: Dict = {
         body: "I lead a team in two-week sprints, gather requirements with clients, prepare estimates and own each system through production. I also run the infrastructure.",
       },
     ],
-    closing: "That is why I think about processes, traceability and data integrity first, and screens second.",
+    closing: "That is why I think about processes, traceability and data integrity first, and screens second",
   },
   education: {
     title: "Education",

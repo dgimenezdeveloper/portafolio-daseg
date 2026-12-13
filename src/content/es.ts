@@ -24,7 +24,7 @@ export const es: Dict = {
   },
   hero: {
     intro: "Darío Giménez, desarrollador full-stack en Buenos Aires",
-    title: "Hago el software con el que opera tu negocio.",
+    title: "Hago el software con el que opera tu negocio",
     lede: "Sistemas de gestión, e-commerce y automatizaciones con WhatsApp, hechos a medida y funcionando en producción. Los diseño, los programo y los mantengo junto al equipo de Folkode.",
     cta: { contact: "Contame tu proyecto", whatsapp: "Escribime por WhatsApp", cv: "Descargar CV" },
     facts: [
@@ -37,7 +37,7 @@ export const es: Dict = {
   demo: {
     badge: "Demo en vivo",
     sample: "Datos de ejemplo",
-    intro: "Mové el precio de un insumo y mirá cómo reacciona un sistema que construí.",
+    intro: "Mové el precio de un insumo y mirá cómo reacciona un sistema que construí",
     sliderLabel: "Aumento de la carne picada",
     sliderHint: "Arrastrá para simular una suba del proveedor",
     cols: { recipe: "Receta", cost: "Costo", price: "Precio", margin: "Margen" },
@@ -93,7 +93,7 @@ export const es: Dict = {
   },
   cases: {
     title: "Clientes",
-    intro: "Sistemas hechos para negocios reales.",
+    intro: "Sistemas hechos para negocios reales",
     nda: "Cliente bajo acuerdo de confidencialidad",
     readMore: "Ver el caso completo",
   },
@@ -182,7 +182,7 @@ export const es: Dict = {
         body: "Lidero un equipo con sprints de 2 semanas, relevo requerimientos con clientes, cotizo y acompaño cada sistema hasta producción. También administro la infraestructura.",
       },
     ],
-    closing: "Por eso pienso primero en procesos, trazabilidad e integridad de los datos, y después en pantallas.",
+    closing: "Por eso pienso primero en procesos, trazabilidad e integridad de los datos, y después en pantallas",
   },
   education: {
     title: "Formación",
