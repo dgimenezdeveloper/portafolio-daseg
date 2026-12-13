@@ -2,8 +2,8 @@ import type { SVGProps } from "react";
 
 type P = SVGProps<SVGSVGElement>;
 const base = (p: P) => ({
-  width: 20,
-  height: 20,
+  width: 18,
+  height: 18,
   "aria-hidden": true as const,
   focusable: false as const,
   ...p,
@@ -11,7 +11,7 @@ const base = (p: P) => ({
 const stroke = {
   fill: "none",
   stroke: "currentColor",
-  strokeWidth: 1.8,
+  strokeWidth: 1.5,
   strokeLinecap: "round",
   strokeLinejoin: "round",
 } as const;
@@ -43,7 +43,7 @@ export const DownloadIcon = (p: P) => (
   </svg>
 );
 export const ExternalIcon = (p: P) => (
-  <svg viewBox="0 0 24 24" {...stroke} {...base({ width: 16, height: 16, ...p })}>
+  <svg viewBox="0 0 24 24" {...stroke} {...base(p)}>
     <path d="M14 5h5v5M19 5l-8.5 8.5M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4" />
   </svg>
 );
@@ -69,18 +69,18 @@ export const CloseIcon = (p: P) => (
   </svg>
 );
 export const PauseIcon = (p: P) => (
-  <svg viewBox="0 0 24 24" fill="currentColor" {...base({ width: 16, height: 16, ...p })}>
+  <svg viewBox="0 0 24 24" fill="currentColor" {...base(p)}>
     <rect x="6" y="5" width="4" height="14" rx="1" />
     <rect x="14" y="5" width="4" height="14" rx="1" />
   </svg>
 );
 export const PlayIcon = (p: P) => (
-  <svg viewBox="0 0 24 24" fill="currentColor" {...base({ width: 16, height: 16, ...p })}>
+  <svg viewBox="0 0 24 24" fill="currentColor" {...base(p)}>
     <path d="M7 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L8.5 4.64A1 1 0 0 0 7 5.5Z" />
   </svg>
 );
 export const ArrowLeftIcon = (p: P) => (
-  <svg viewBox="0 0 24 24" {...stroke} {...base({ width: 18, height: 18, ...p })}>
+  <svg viewBox="0 0 24 24" {...stroke} {...base(p)}>
     <path d="M19 12H5m0 0 6-6m-6 6 6 6" />
   </svg>
 );
