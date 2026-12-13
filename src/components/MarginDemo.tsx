@@ -180,7 +180,7 @@ export function MarginDemo({ t, locale }: { t: Dict["demo"]; locale: string }) {
   return (
     <div ref={rootRef} className="demo border-rule bg-surface relative rounded-2xl border p-5 sm:p-6">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <span className="border-rule text-ink inline-flex items-center gap-2 rounded-full border px-2.5 py-1 text-sm font-semibold">
+        <span className="border-rule text-ink inline-flex items-center gap-2 rounded-full border px-2.5 py-1 text-sm font-medium">
           <span aria-hidden="true" className="live-dot bg-endpoint size-1.5 rounded-full" />
           {t.badge}
         </span>

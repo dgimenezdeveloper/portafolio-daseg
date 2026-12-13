@@ -24,7 +24,7 @@ export function Path({ t }: { t: Dict }) {
                 className="path-dot bg-graphite absolute top-2 left-0 size-2 rounded-full md:-top-1 md:left-0"
               />
               <p className="tabular text-graphite text-sm">{s.period}</p>
-              <h3 className="mt-2 text-lg font-semibold">{s.place}</h3>
+              <h3 className="mt-2 text-lg font-medium">{s.place}</h3>
               <p className="text-graphite text-[0.95rem]">{s.role}</p>
               <p className="mt-3 text-[0.95rem]">{s.body}</p>
             </li>
@@ -38,7 +38,7 @@ export function Path({ t }: { t: Dict }) {
           <ul className="grid gap-x-10 gap-y-4 sm:grid-cols-2 lg:col-span-9">
             {t.education.degrees.map((d) => (
               <li key={d.name}>
-                <p className="leading-snug font-semibold">{d.name}</p>
+                <p className="leading-snug font-medium">{d.name}</p>
                 <p className="text-graphite text-[0.95rem]">
                   {d.place}
                   {d.detail ? `. ${d.detail}` : ""}
@@ -46,7 +46,7 @@ export function Path({ t }: { t: Dict }) {
               </li>
             ))}
             <li>
-              <p className="leading-snug font-semibold">{t.education.languagesTitle}</p>
+              <p className="leading-snug font-medium">{t.education.languagesTitle}</p>
               <p className="text-graphite text-[0.95rem]">{t.education.languages}</p>
             </li>
           </ul>

@@ -40,7 +40,7 @@ export function Projects({ t }: { t: Dict }) {
                         className="border-rule aspect-[3/2] w-[4.5rem] rounded-md border object-cover object-top"
                       />
                     ) : (
-                      <span className="border-rule bg-surface-2 text-graphite grid aspect-[3/2] w-[4.5rem] place-items-center rounded-md border text-lg font-bold">
+                      <span className="border-rule bg-surface-2 text-graphite grid aspect-[3/2] w-[4.5rem] place-items-center rounded-md border text-lg font-medium">
                         {p.name.slice(0, 1)}
                       </span>
                     )}

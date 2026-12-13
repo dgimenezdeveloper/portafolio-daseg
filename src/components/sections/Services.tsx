@@ -28,7 +28,7 @@ export function Services({ t }: { t: Dict }) {
             {s.process.map((p, i) => (
               <li key={p.title} className="border-rule border-t pt-5">
                 <span className="tabular font-display text-graphite text-3xl">{i + 1}</span>
-                <p className="mt-2 font-semibold">{p.title}</p>
+                <p className="mt-2 font-medium">{p.title}</p>
                 <p className="text-graphite mt-1 text-[0.95rem]">{p.body}</p>
               </li>
             ))}

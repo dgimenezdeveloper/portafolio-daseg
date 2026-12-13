@@ -89,7 +89,6 @@
   h2,
   h3 {
     text-wrap: balance;
-    letter-spacing: -0.02em;
   }
   p {
     text-wrap: pretty;
@@ -101,33 +100,37 @@
     width: min(72rem, 100% - 2.5rem);
     margin-inline: auto;
   }
-  /* Archivo expandida: títulos con presencia de chapa industrial. */
+  /*
+   * Archivo expandida: chapa industrial. El peso 800 queda solo para el h1 de cada
+   * página; secciones, tarjetas y nombres van en 600 para que la jerarquía la marque
+   * el tamaño y no el grosor.
+   */
   .font-display {
     font-family: var(--font-display);
     font-stretch: 125%;
-    font-weight: 800;
-    letter-spacing: -0.02em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
   }
   .display {
     font-family: var(--font-display);
     font-stretch: 125%;
     font-weight: 800;
     font-size: clamp(2.3rem, 4.9vw, 4.1rem);
-    line-height: 0.98;
-    letter-spacing: -0.035em;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
   }
   .h2 {
     font-family: var(--font-display);
     font-stretch: 125%;
-    font-weight: 800;
+    font-weight: 600;
     font-size: clamp(1.85rem, 4vw, 3.1rem);
-    line-height: 1.02;
-    letter-spacing: -0.03em;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
   }
   .h3 {
     font-size: 1.3rem;
     line-height: 1.25;
-    font-weight: 650;
+    font-weight: 600;
   }
   .font-mono {
     font-family: var(--font-mono);
@@ -150,7 +153,7 @@
     min-height: 2.75rem;
     padding: 0 1.25rem;
     border-radius: 0.5rem;
-    font-weight: 600;
+    font-weight: 500;
     font-size: 1rem;
     transition:
       background-color 0.15s,
