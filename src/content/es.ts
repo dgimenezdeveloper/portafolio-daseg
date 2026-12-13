@@ -25,11 +25,11 @@ export const es: Dict = {
   hero: {
     intro: "Darío Giménez, desarrollador full-stack en Buenos Aires",
     title: "Hago el software con el que opera tu negocio",
-    lede: "Sistemas de gestión, e-commerce y automatizaciones con WhatsApp, hechos a medida y funcionando en producción. Los diseño, los programo y los mantengo junto al equipo de Folkode.",
+    lede: "Sistemas de gestión, e-commerce y automatizaciones con WhatsApp, hechos a medida. Los diseño, los programo y los mantengo junto al equipo de Folkode.",
     cta: { contact: "Contame tu proyecto", whatsapp: "Escribime por WhatsApp", cv: "Descargar CV" },
     facts: [
       { label: "Hoy", value: "Cofundador, Tech Lead y Scrum Master en Folkode" },
-      { label: "Clientes", value: "Sistemas en producción desde 2025" },
+      { label: "Clientes", value: "Primer sistema en producción en 2025" },
       { label: "Antes", value: "Más de 10 años en industria y comercio: Roemmers, SAP, normas GMP" },
     ],
     photoAlt: "Darío Giménez",

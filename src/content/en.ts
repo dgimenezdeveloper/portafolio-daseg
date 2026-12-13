@@ -25,11 +25,11 @@ export const en: Dict = {
   hero: {
     intro: "Darío Giménez, full-stack developer in Buenos Aires",
     title: "I build the software your business runs on",
-    lede: "Custom operations software, e-commerce and WhatsApp automation, running in production. I design, build and maintain them together with the Folkode team.",
+    lede: "Custom operations software, e-commerce and WhatsApp automation. I design, build and maintain them together with the Folkode team.",
     cta: { contact: "Tell me about your project", whatsapp: "Message me on WhatsApp", cv: "Download resume" },
     facts: [
       { label: "Now", value: "Co-founder, Tech Lead and Scrum Master at Folkode" },
-      { label: "Clients", value: "Systems in production since 2025" },
+      { label: "Clients", value: "First system in production in 2025" },
       { label: "Before", value: "10+ years in industry and retail: Roemmers, SAP, GMP standards" },
     ],
     photoAlt: "Darío Giménez",
