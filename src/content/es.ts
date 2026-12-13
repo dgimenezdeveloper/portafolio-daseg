@@ -61,7 +61,7 @@ export const es: Dict = {
   services: {
     title: "Qué puedo hacer por tu empresa",
     intro:
-      "Trabajo con empresas y pymes que hoy dependen de planillas, mensajes sueltos o sistemas que no se adaptan a su forma de trabajar.",
+      "Trabajo con empresas y pymes que hoy dependen de planillas, mensajes sueltos o sistemas que no se adaptan a su forma de trabajar",
     items: [
       {
         title: "Sistemas de gestión y ERPs",
@@ -100,7 +100,7 @@ export const es: Dict = {
   },
   projects: {
     title: "Otros proyectos",
-    intro: "Productos propios y sistemas hechos para la universidad o para aprender algo nuevo a fondo.",
+    intro: "Productos propios y sistemas hechos para la universidad o para aprender algo nuevo a fondo",
     more: "Más proyectos del equipo en folkode.com.ar",
   },
   status: {
@@ -156,7 +156,7 @@ export const es: Dict = {
   },
   path: {
     title: "De la industria al software",
-    intro: "Antes de programar sistemas para empresas, trabajé muchos años dentro de ellas.",
+    intro: "Antes de programar sistemas para empresas, trabajé muchos años dentro de ellas",
     steps: [
       {
         period: "2012 – 2015",

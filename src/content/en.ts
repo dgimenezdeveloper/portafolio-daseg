@@ -61,7 +61,7 @@ export const en: Dict = {
   services: {
     title: "What I can build for your company",
     intro:
-      "I work with companies that run on spreadsheets, scattered messages or off-the-shelf software that doesn't fit how they operate.",
+      "I work with companies that run on spreadsheets, scattered messages or off-the-shelf software that doesn't fit how they operate",
     items: [
       {
         title: "Operations software and ERPs",
@@ -100,7 +100,7 @@ export const en: Dict = {
   },
   projects: {
     title: "More projects",
-    intro: "My own products, plus systems built for university or to learn something new in depth.",
+    intro: "My own products, plus systems built for university or to learn something new in depth",
     more: "More team projects at folkode.com.ar",
   },
   status: {
@@ -156,7 +156,7 @@ export const en: Dict = {
   },
   path: {
     title: "From industry to software",
-    intro: "Before building systems for companies, I spent years working inside them.",
+    intro: "Before building systems for companies, I spent years working inside them",
     steps: [
       {
         period: "2012 – 2015",
