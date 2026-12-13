@@ -4,7 +4,6 @@ export type WorkSlug =
   | "allmart"
   | "margenx"
   | "pymio"
-  | "congreso-unab"
   | "luminova"
   | "eurosat-ai-lab";
 

@@ -350,27 +350,6 @@ export const en: Dict = {
       period: "2026",
     },
     {
-      slug: "congreso-unab",
-      kind: "project",
-      name: "UNaB Logistics Conference",
-      what: "Check-in and certificates for a university conference",
-      context: "UNaB's Logistics and Transport Conference needed to check in 500+ attendees and deliver certificates without manual work.",
-      status: "delivered",
-      role: "Development with the Folkode team",
-      built: [
-        "QR-code accreditation",
-        "ID verification from mobile browsers",
-        "Automatic PDF certificates by email",
-      ],
-      stack: ["React", "Django REST Framework"],
-      shots: [
-        { src: "/work/congreso-unab/home.webp", alt: "UNaB Logistics and Transport Conference website", width: 1600, height: 868 },
-        { src: "/work/congreso-unab/verificacion.webp", alt: "ID verification screen to confirm attendance", width: 1600, height: 868 },
-      ],
-      links: { live: "https://congreso-logistica.vercel.app/", repo: "https://github.com/dgimenezdeveloper/congreso-logistica" },
-      period: "2025",
-    },
-    {
       slug: "luminova",
       kind: "project",
       name: "Luminova ERP",
