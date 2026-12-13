@@ -1,14 +1,29 @@
 {
-  "name": "Portafolio Daseg (Next.js 15 + React 19)",
-  "image": "mcr.microsoft.com/devcontainers/typescript-node:20-bookworm",
+  "name": "portafolio-daseg (Next.js · Node LTS)",
+  "image": "mcr.microsoft.com/devcontainers/base:bookworm",
+
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {
+      "version": "lts"
+    },
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}
+  },
 
   "forwardPorts": [3000],
   "portsAttributes": {
     "3000": {
-      "label": "Next.js App (Turbopack)",
-      "onAutoForward": "openBrowser"
+      "label": "Next.js dev",
+      "onAutoForward": "notify"
     }
   },
+
+  "mounts": [
+    "source=portafolio-daseg-node_modules,target=${containerWorkspaceFolder}/node_modules,type=volume",
+    "source=portafolio-daseg-next-cache,target=${containerWorkspaceFolder}/.next,type=volume"
+  ],
+
+  "postCreateCommand": "sudo chown -R vscode:vscode node_modules .next && npm ci && (test -f .env.local || cp .env.example .env.local)",
 
   "customizations": {
     "vscode": {
@@ -19,23 +34,29 @@
           "source.fixAll.eslint": "explicit"
         },
         "typescript.tsdk": "node_modules/typescript/lib",
-        "tailwindCSS.experimental.classRegex": [
-          ["cva\\(([^)]*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"],
-          ["cx\\(([^)]*)\\)", "(?:'|\"|`)([^']*)(?:'|\"|`)"]
-        ]
+        "typescript.enablePromptUseWorkspaceTsdk": true,
+        "files.associations": {
+          "*.css": "tailwindcss"
+        },
+        "i18n-ally.localesPaths": ["messages"],
+        "i18n-ally.keystyle": "nested"
       },
       "extensions": [
         "dbaeumer.vscode-eslint",
         "esbenp.prettier-vscode",
         "bradlc.vscode-tailwindcss",
-        "formulahendry.auto-rename-tag",
-        "christian-kohler.path-intellisense",
+        "yoavbls.pretty-ts-errors",
+        "usernamehw.errorlens",
+        "lokalise.i18n-ally",
+        "mikestead.dotenv",
+        "ms-playwright.playwright",
         "eamodio.gitlens",
-        "ms-azuretools.vscode-docker"
+        "github.vscode-github-actions",
+        "ms-azuretools.vscode-docker",
+        "christian-kohler.path-intellisense"
       ]
     }
   },
 
-  "postCreateCommand": "npm install && (test -f .env.local || echo 'RESEND_API_KEY=' > .env.local)",
-  "remoteUser": "node"
+  "remoteUser": "vscode"
 }
