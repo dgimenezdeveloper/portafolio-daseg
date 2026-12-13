@@ -12,12 +12,12 @@ export function Services({ t }: { t: Dict }) {
           <p className="text-graphite lg:col-span-5">{s.intro}</p>
         </div>
 
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2">
+        <ul className="border-rule mt-12 border-b">
           {s.items.map((item) => (
-            <li key={item.title} className="tile flex flex-col p-6 sm:p-8">
-              <h3 className="font-display text-[1.35rem] leading-tight sm:text-2xl">{item.title}</h3>
-              <p className="mt-3 flex-1 text-[1.02rem]">{item.body}</p>
-              <p className="text-graphite mt-6 text-sm">{item.example}</p>
+            <li key={item.title} className="border-rule grid gap-3 border-t py-8 lg:grid-cols-12 lg:gap-8">
+              <h3 className="font-display text-[1.35rem] leading-tight sm:text-2xl lg:col-span-4">{item.title}</h3>
+              <p className="lg:col-span-5">{item.body}</p>
+              <p className="text-graphite text-sm lg:col-span-3 lg:pt-1">{item.example}</p>
             </li>
           ))}
         </ul>

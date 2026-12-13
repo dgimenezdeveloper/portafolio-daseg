@@ -486,14 +486,3 @@
 .demo-range:active::-webkit-slider-thumb {
   transform: scale(1.12);
 }
-
-/* ---------- Servicios en mosaico ---------- */
-.tile {
-  position: relative;
-  border: 1px solid var(--rule);
-  border-radius: 1rem;
-  background: var(--surface);
-  transition:
-    border-color 0.25s,
-    transform 0.25s;
-}

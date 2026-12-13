@@ -42,15 +42,6 @@ export function Hero({ t, locale }: { t: Dict; locale: Locale }) {
               <WhatsAppIcon />
               {t.hero.cta.whatsapp}
             </a>
-            <a
-              href={cvFiles[locale]}
-              download
-              className="link inline-flex min-h-11 items-center gap-2 px-2 font-medium"
-              data-umami-event={`cv-download-${locale}`}
-            >
-              <DownloadIcon />
-              {t.hero.cta.cv}
-            </a>
           </div>
         </div>
 
@@ -67,6 +58,15 @@ export function Hero({ t, locale }: { t: Dict; locale: Locale }) {
               </div>
             ))}
           </dl>
+          <a
+            href={cvFiles[locale]}
+            download
+            className="link mt-6 inline-flex items-center gap-2 font-medium"
+            data-umami-event={`cv-download-${locale}`}
+          >
+            <DownloadIcon />
+            {t.hero.cta.cv}
+          </a>
         </div>
       </div>
     </section>
