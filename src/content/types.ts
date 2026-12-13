@@ -8,7 +8,7 @@ export type WorkSlug =
   | "luminova"
   | "eurosat-ai-lab";
 
-export type WorkStatus = "production" | "ongoing" | "delivered" | "product" | "research";
+export type WorkStatus = "production" | "ongoing" | "paused" | "delivered" | "product" | "research";
 
 export interface Shot {
   src: string;

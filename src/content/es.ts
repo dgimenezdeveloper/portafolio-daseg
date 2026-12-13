@@ -93,7 +93,7 @@ export const es: Dict = {
   },
   cases: {
     title: "Clientes",
-    intro: "Sistemas que hoy usan negocios reales.",
+    intro: "Sistemas hechos para negocios reales.",
     nda: "Cliente bajo acuerdo de confidencialidad",
     readMore: "Ver el caso completo",
   },
@@ -105,6 +105,7 @@ export const es: Dict = {
   status: {
     production: "En producción",
     ongoing: "En curso",
+    paused: "Pausado por el cliente",
     delivered: "Entregado",
     product: "Producto propio",
     research: "Investigación",
@@ -293,7 +294,7 @@ export const es: Dict = {
       name: "Allmart",
       what: "E-commerce y ERP para un comercio minorista",
       context: "Un comercio de artículos para el hogar necesitaba vender online y manejar stock, proveedores y márgenes desde un mismo sistema.",
-      status: "production",
+      status: "paused",
       role: "Desarrollo full-stack con el equipo de Folkode",
       built: [
         "Tienda online con variantes de producto por color, talle y stock",
@@ -302,6 +303,7 @@ export const es: Dict = {
         "Imágenes en Cloudflare R2",
         "Catálogos en PDF generados con Puppeteer",
       ],
+      next: "El cliente pausó el lanzamiento con el sistema casi terminado. Queda como producto desarrollado con el equipo de Folkode.",
       stack: ["React 19", "TypeScript", "Node.js", "Prisma", "PostgreSQL", "Cloudflare R2", "Puppeteer"],
       shots: [
         { src: "/work/allmart/tienda.webp", alt: "Portada de la tienda online de Allmart", width: 1600, height: 829 },
@@ -310,7 +312,6 @@ export const es: Dict = {
         { src: "/work/allmart/margenes.webp", alt: "Back-office de Allmart: proveedores con precio de venta, costo y margen por producto", width: 1296, height: 412 },
         { src: "/work/allmart/categorias.webp", alt: "Back-office de Allmart: categorías del catálogo", width: 1600, height: 733 },
       ],
-      links: { live: "https://allmartbazar.com.ar" },
       period: "2026",
     },
     {

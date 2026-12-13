@@ -93,7 +93,7 @@ export const en: Dict = {
   },
   cases: {
     title: "Clients",
-    intro: "Systems that real businesses use today.",
+    intro: "Systems built for real businesses.",
     nda: "Client under NDA",
     readMore: "Read the full case",
   },
@@ -105,6 +105,7 @@ export const en: Dict = {
   status: {
     production: "In production",
     ongoing: "Ongoing",
+    paused: "Paused by the client",
     delivered: "Delivered",
     product: "Own product",
     research: "Research",
@@ -292,7 +293,7 @@ export const en: Dict = {
       name: "Allmart",
       what: "E-commerce and ERP for a retailer",
       context: "A home goods retailer needed to sell online and manage inventory, suppliers and margins from one system.",
-      status: "production",
+      status: "paused",
       role: "Full-stack development with the Folkode team",
       built: [
         "Online store with product variants by color, size and stock",
@@ -301,6 +302,7 @@ export const en: Dict = {
         "Media on Cloudflare R2",
         "PDF catalogs generated with Puppeteer",
       ],
+      next: "The client paused the launch with the system nearly finished. It stands as a product built with the Folkode team.",
       stack: ["React 19", "TypeScript", "Node.js", "Prisma", "PostgreSQL", "Cloudflare R2", "Puppeteer"],
       shots: [
         { src: "/work/allmart/tienda.webp", alt: "Allmart online store home page", width: 1600, height: 829 },
@@ -309,7 +311,6 @@ export const en: Dict = {
         { src: "/work/allmart/margenes.webp", alt: "Allmart back office: suppliers with sale price, cost and margin per product", width: 1296, height: 412 },
         { src: "/work/allmart/categorias.webp", alt: "Allmart back office: catalog categories", width: 1600, height: 733 },
       ],
-      links: { live: "https://allmartbazar.com.ar" },
       period: "2026",
     },
     {
