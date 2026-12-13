@@ -4,7 +4,8 @@
  * de React y el archivo queda en caché.
  */
 
-// Se busca por prefijo del nombre tal como figura en el contenido.
+// Se busca por prefijo del nombre tal como figura en el contenido. MySQL y SQLAlchemy
+// van sin ícono: sus logos son palabras que a 16 px no se leen.
 const map: [string, string][] = [
   ["React Hook Form", "reacthookform"],
   ["React", "react"],
@@ -22,9 +23,7 @@ const map: [string, string][] = [
   ["JWT", "jsonwebtokens"],
   ["Socket.io", "socketdotio"],
   ["PostgreSQL", "postgresql"],
-  ["MySQL", "mysql"],
   ["Prisma", "prisma"],
-  ["SQLAlchemy", "sqlalchemy"],
   ["Docker", "docker"],
   ["VPS Linux", "ubuntu"],
   ["Linux VPS", "ubuntu"],
@@ -43,11 +42,13 @@ const map: [string, string][] = [
   ["Python", "python"],
 ];
 
-export function TechIcon({ name, size = 15 }: { name: string; size?: number }) {
+export function TechIcon({ name, size = 16 }: { name: string; size?: number }) {
   const id = map.find(([k]) => name.startsWith(k))?.[1];
   if (!id) return null;
   return (
-    <svg width={size} height={size} aria-hidden="true" focusable="false">
+    // fill="currentColor": sin esto los símbolos del sprite heredan el negro por defecto
+    // y no toman el color del texto (en oscuro quedaban casi invisibles).
+    <svg width={size} height={size} fill="currentColor" aria-hidden="true" focusable="false">
       <use href={`/stack-icons.svg#${id}`} />
     </svg>
   );
