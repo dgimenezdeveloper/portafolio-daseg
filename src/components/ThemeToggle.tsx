@@ -44,7 +44,7 @@ export function ThemeToggle({ toLight, toDark }: { toLight: string; toDark: stri
       title={label}
       className="text-graphite hover:text-ink grid size-10 place-items-center rounded-md transition-colors"
     >
-      <span className="transition-transform duration-500 hover:rotate-45">{isDark ? <SunIcon /> : <MoonIcon />}</span>
+      {isDark ? <SunIcon /> : <MoonIcon />}
     </button>
   );
 }

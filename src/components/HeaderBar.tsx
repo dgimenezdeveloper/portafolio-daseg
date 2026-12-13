@@ -48,7 +48,7 @@ export function HeaderBar({ children }: { children: ReactNode }) {
     <header
       ref={ref}
       data-scrolled="false"
-      className="site-header border-rule bg-paper/85 sticky top-0 z-30 border-b backdrop-blur-md transition-shadow"
+      className="site-header border-rule bg-paper/95 sticky top-0 z-30 border-b transition-shadow"
     >
       {children}
     </header>

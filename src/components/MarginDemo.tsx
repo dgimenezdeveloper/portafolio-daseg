@@ -252,8 +252,8 @@ export function MarginDemo({ t, locale }: { t: Dict["demo"]; locale: string }) {
                   <div className="flex items-center gap-2">
                     <div className="bg-surface-2 relative h-2 flex-1 overflow-hidden rounded-full" aria-hidden="true">
                       <div
-                        className="demo-bar h-full rounded-full"
-                        style={{ width: `${Math.max(0, Math.min(1, r.margin / 0.6)) * 100}%` }}
+                        className="demo-bar h-full w-full rounded-full"
+                        style={{ transform: `scaleX(${Math.max(0, Math.min(1, r.margin / 0.6))})` }}
                       />
                       <span
                         className="bg-ink/50 absolute inset-y-0 w-px"

@@ -18,9 +18,9 @@ export function Header({ t }: { t: Dict }) {
 
   return (
     <HeaderBar>
-      <div className="bar wrap relative flex h-16 items-center justify-between gap-4">
+      <div className="wrap relative flex h-16 items-center justify-between gap-4">
         <Link href="/" className="group flex items-center gap-2.5 font-semibold">
-          <LogoMark size={28} className="text-endpoint transition-transform duration-300 group-hover:-rotate-6" />
+          <LogoMark size={28} className="text-endpoint" />
           <span>Darío Giménez</span>
         </Link>
 

@@ -26,7 +26,7 @@ export function Projects({ t }: { t: Dict }) {
                 <Link
                   href={{ pathname: "/proyectos/[slug]", params: { slug: p.slug } }}
                   data-preview={i}
-                  className="group grid grid-cols-[4.5rem_1fr] gap-x-4 gap-y-2 py-6 transition-[padding] duration-300 md:grid-cols-12 md:items-center md:gap-x-8 md:py-8 md:hover:pl-4"
+                  className="group grid grid-cols-[4.5rem_1fr] gap-x-4 gap-y-2 py-6 md:grid-cols-12 md:items-center md:gap-x-8 md:py-8"
                 >
                   {/* Miniatura fija solo en mobile/táctil */}
                   <span className="row-span-3 self-start md:hidden" aria-hidden="true">
