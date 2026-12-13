@@ -20,7 +20,7 @@ export function Path({ t }: { t: Dict }) {
             <li key={s.place} className="relative pb-10 pl-9 md:pt-8 md:pr-8 md:pb-0 md:pl-0">
               <span
                 aria-hidden="true"
-                className="path-dot bg-graphite absolute top-1.5 left-0 size-[9px] rounded-full md:-top-1 md:left-0"
+                className="path-dot bg-graphite absolute top-2 left-0 size-2 rounded-full md:-top-1 md:left-0"
               />
               <p className="tabular text-graphite text-sm">{s.period}</p>
               <h3 className="mt-2 text-lg font-semibold">{s.place}</h3>
