@@ -85,7 +85,7 @@ export default async function WorkPage({ params }: Props) {
           <ul className="space-y-3">
             {work.built.map((b) => (
               <li key={b} className="flex gap-3">
-                <span aria-hidden="true" className="bg-endpoint mt-[0.6em] size-1.5 shrink-0 rounded-full" />
+                <span aria-hidden="true" className="bg-graphite mt-[0.6em] size-1.5 shrink-0 rounded-full" />
                 {b}
               </li>
             ))}

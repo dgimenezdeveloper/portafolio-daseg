@@ -16,10 +16,11 @@ export function Path({ t }: { t: Dict }) {
         <p className="text-graphite mt-4 max-w-2xl">{p.intro}</p>
 
         <PathTimeline steps={p.steps.length}>
-          {p.steps.map((s) => (
+          {p.steps.map((s, i) => (
             <li key={s.place} className="relative pb-10 pl-9 md:pt-8 md:pr-8 md:pb-0 md:pl-0">
               <span
                 aria-hidden="true"
+                data-current={i === p.steps.length - 1}
                 className="path-dot bg-graphite absolute top-2 left-0 size-2 rounded-full md:-top-1 md:left-0"
               />
               <p className="tabular text-graphite text-sm">{s.period}</p>

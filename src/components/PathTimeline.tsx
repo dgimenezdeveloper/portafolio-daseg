@@ -57,7 +57,7 @@ export function PathTimeline({ children, steps }: { children: ReactNode; steps: 
       />
       <span
         aria-hidden="true"
-        className="path-progress bg-endpoint absolute top-2 bottom-0 left-1 w-px md:top-0 md:right-0 md:bottom-auto md:left-0 md:h-px md:w-auto"
+        className="path-progress bg-graphite absolute top-2 bottom-0 left-1 w-px md:top-0 md:right-0 md:bottom-auto md:left-0 md:h-px md:w-auto"
       />
       {children}
     </ol>

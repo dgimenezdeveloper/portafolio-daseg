@@ -9,11 +9,6 @@ export function Hero({ t, locale }: { t: Dict; locale: Locale }) {
   return (
     <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
       <div aria-hidden="true" className="lab-grid absolute inset-0 -z-10" />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-[-20%] right-[-25%] -z-10 size-[52rem] opacity-60"
-        style={{ background: "radial-gradient(circle, var(--glow), transparent 62%)" }}
-      />
 
       <div className="wrap grid items-start gap-x-12 gap-y-12 pt-12 pb-20 sm:pt-16 lg:grid-cols-12 lg:pt-20 lg:pb-28">
         <div className="lg:col-span-6 lg:pt-6">

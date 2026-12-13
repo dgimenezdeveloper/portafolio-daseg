@@ -21,7 +21,6 @@
   --ok: #1d6b4f;
   --grid: #0e1c260f;
   --shadow-frame: 0 1px 0 #ffffff inset, 0 1px 2px #0e1c2614, 0 30px 60px -32px #0e1c2666;
-  --glow: #c2185b40;
   color-scheme: light;
 }
 
@@ -38,7 +37,6 @@
   --ok: #6cd3a8;
   --grid: #eaf0ee0b;
   --shadow-frame: 0 0 0 1px #ffffff0d, 0 1px 0 #ffffff14 inset, 0 40px 80px -40px #000000;
-  --glow: #ff4d8d66;
   color-scheme: dark;
 }
 
@@ -166,14 +164,9 @@
   .btn-primary {
     background: var(--endpoint);
     color: var(--endpoint-ink);
-    box-shadow: 0 0 0 0 var(--glow);
     transition:
       background-color 0.15s,
-      box-shadow 0.25s,
       transform 0.1s;
-  }
-  .btn-primary:hover {
-    box-shadow: 0 8px 28px -8px var(--glow);
   }
   .btn-primary:hover {
     background: color-mix(in srgb, var(--endpoint) 86%, var(--ink));
@@ -325,7 +318,6 @@
   height: 5px;
   border-radius: 999px;
   background: var(--endpoint);
-  box-shadow: 0 0 10px var(--glow);
   transform: translateX(-50%) scale(0);
   transition: transform 0.25s cubic-bezier(0.3, 0.7, 0.2, 1);
 }
@@ -348,15 +340,14 @@
   }
 }
 .path-dot {
-  transition:
-    background-color 0.3s,
-    box-shadow 0.3s;
+  transition: background-color 0.3s;
 }
 .path-dot[data-reached="true"] {
+  background: var(--ink);
+}
+/* El paso actual es el único que llega al punto final. */
+.path-dot[data-reached="true"][data-current="true"] {
   background: var(--endpoint);
-  box-shadow:
-    0 0 0 4px var(--endpoint-wash),
-    0 0 14px var(--glow);
 }
 
 /* Vista previa flotante de proyectos (solo puntero fino). */
@@ -426,18 +417,6 @@
 .demo {
   box-shadow: var(--shadow-frame);
 }
-.live-dot {
-  box-shadow: 0 0 0 0 var(--glow);
-  animation: live 1.8s ease-out infinite;
-}
-@keyframes live {
-  70% {
-    box-shadow: 0 0 0 7px transparent;
-  }
-  100% {
-    box-shadow: 0 0 0 0 transparent;
-  }
-}
 .demo-bar {
   background: var(--graphite);
   transition:
@@ -446,7 +425,6 @@
 }
 .demo-row[data-below="true"] .demo-bar {
   background: var(--endpoint);
-  box-shadow: 0 0 12px var(--glow);
 }
 .demo-row[data-below="true"] .demo-pct {
   color: var(--endpoint);
@@ -455,7 +433,7 @@
   transition: background-color 0.3s;
 }
 .demo-row[data-below="true"] {
-  background: linear-gradient(90deg, var(--endpoint-wash), transparent 70%);
+  background: var(--endpoint-wash);
 }
 .log-line {
   animation: log-in 0.35s ease-out both;
@@ -515,39 +493,4 @@
   transition:
     border-color 0.25s,
     transform 0.25s;
-}
-.tile::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, var(--endpoint), transparent 45%);
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-.tile:hover::before {
-  opacity: 1;
-}
-
-/* ---------- Banda de contacto ---------- */
-.band {
-  background: var(--endpoint);
-  color: var(--endpoint-ink);
-}
-.band .band-link {
-  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
-  padding-bottom: 0.1em;
-  transition: opacity 0.2s;
-}
-.band .band-link:hover {
-  opacity: 0.75;
-}
-.band :focus-visible {
-  outline-color: var(--endpoint-ink);
 }
