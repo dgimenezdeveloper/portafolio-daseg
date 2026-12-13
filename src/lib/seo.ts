@@ -27,7 +27,7 @@ export function personJsonLd(locale: Locale, description: string) {
         "@id": `${site.url}/#person`,
         name: site.fullName,
         alternateName: ["Darío Giménez", "Dario Gimenez", "daseg"],
-        jobTitle: locale === "es" ? "Desarrollador Full-Stack" : "Full-Stack Developer",
+        jobTitle: locale === "es" ? "Desarrollador Full-Stack y Tech Lead" : "Full-Stack Developer and Tech Lead",
         description,
         url: home,
         image: `${site.url}/work/dario.webp`,

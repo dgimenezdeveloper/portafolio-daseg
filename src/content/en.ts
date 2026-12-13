@@ -2,9 +2,9 @@ import type { Dict } from "./types";
 
 export const en: Dict = {
   meta: {
-    title: "Darío Giménez | Full-Stack Developer (Buenos Aires, remote)",
+    title: "Darío Giménez | Full-Stack Developer and Tech Lead",
     description:
-      "I build custom web systems for businesses: operations software, ERPs, e-commerce and automation with n8n and WhatsApp. Co-founder and Tech Lead at Folkode. Available for remote work.",
+      "Full-stack developer working with Python, Node.js, React and TypeScript. SaaS, ERPs and n8n automation for small businesses and agencies. Tech Lead at Folkode. Available for remote work.",
     ogAlt: "Darío Giménez, full-stack developer",
   },
   skip: "Skip to content",
