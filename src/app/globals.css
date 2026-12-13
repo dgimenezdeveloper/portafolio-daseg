@@ -277,8 +277,7 @@
   /* Papel milimetrado de laboratorio, desvanecido hacia los bordes. */
   .lab-grid {
     background-image:
-      linear-gradient(var(--grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
     background-size: 28px 28px;
     background-position: -1px -1px;
     mask-image: radial-gradient(ellipse 80% 70% at 70% 35%, #000 25%, transparent 75%);
@@ -362,7 +361,9 @@
 }
 .path-dot[data-reached="true"] {
   background: var(--endpoint);
-  box-shadow: 0 0 0 4px var(--endpoint-wash), 0 0 14px var(--glow);
+  box-shadow:
+    0 0 0 4px var(--endpoint-wash),
+    0 0 14px var(--glow);
 }
 
 /* Vista previa flotante de proyectos (solo puntero fino). */
@@ -480,7 +481,9 @@
 }
 .path-dot[data-reached="true"] {
   background: var(--endpoint);
-  box-shadow: 0 0 0 4px var(--endpoint-wash), 0 0 14px var(--glow);
+  box-shadow:
+    0 0 0 4px var(--endpoint-wash),
+    0 0 14px var(--glow);
 }
 
 /* Vista previa flotante de proyectos (solo puntero fino). */
@@ -563,8 +566,6 @@
     transition: transform 0.55s cubic-bezier(0.3, 0.7, 0.2, 1);
   }
 }
-
-
 
 /* ---------- Demo en vivo ---------- */
 .demo {
@@ -685,8 +686,7 @@
   color: var(--endpoint-ink);
 }
 .band .band-link {
-  background:
-    linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
   padding-bottom: 0.1em;
   transition: opacity 0.2s;
 }

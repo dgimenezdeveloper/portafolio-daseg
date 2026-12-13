@@ -1,14 +1,7 @@
 /** Marca "D" de DASEG redibujada en SVG (antes era un PNG de 800 px). */
 export function LogoMark({ size = 32, className }: { size?: number; className?: string }) {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 32 32"
-      aria-hidden="true"
-      focusable="false"
-      className={className}
-    >
+    <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false" className={className}>
       <path
         fill="currentColor"
         fillRule="evenodd"

@@ -11,11 +11,6 @@ export function Analytics() {
   const src = process.env.NEXT_PUBLIC_UMAMI_SRC ?? "https://cloud.umami.is/script.js";
   const domains = process.env.NEXT_PUBLIC_UMAMI_DOMAINS;
   return (
-    <Script
-      src={src}
-      data-website-id={id}
-      {...(domains ? { "data-domains": domains } : {})}
-      strategy="lazyOnload"
-    />
+    <Script src={src} data-website-id={id} {...(domains ? { "data-domains": domains } : {})} strategy="lazyOnload" />
   );
 }

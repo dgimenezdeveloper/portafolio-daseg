@@ -36,13 +36,28 @@ export function personJsonLd(locale: Locale, description: string) {
         address: { "@type": "PostalAddress", addressLocality: site.city, addressCountry: site.country },
         worksFor: { "@type": "Organization", name: "Folkode", url: site.folkode },
         alumniOf: { "@type": "CollegeOrUniversity", name: "Universidad Nacional Guillermo Brown" },
-        knowsAbout: ["React", "Next.js", "TypeScript", "Node.js", "Python", "FastAPI", "Django", "PostgreSQL", "Docker", "n8n", "Scrum"],
+        knowsAbout: [
+          "React",
+          "Next.js",
+          "TypeScript",
+          "Node.js",
+          "Python",
+          "FastAPI",
+          "Django",
+          "PostgreSQL",
+          "Docker",
+          "n8n",
+          "Scrum",
+        ],
         knowsLanguage: ["es", "en"],
       },
       {
         "@type": "ProfessionalService",
         "@id": `${site.url}/#service`,
-        name: locale === "es" ? "Darío Giménez, desarrollo de software a medida" : "Darío Giménez, custom software development",
+        name:
+          locale === "es"
+            ? "Darío Giménez, desarrollo de software a medida"
+            : "Darío Giménez, custom software development",
         url: home,
         image: `${site.url}/work/dario.webp`,
         description,

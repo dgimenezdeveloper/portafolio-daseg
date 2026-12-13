@@ -8,7 +8,12 @@ import { sendContactEmail } from "@/lib/contact/email";
 export type ContactState =
   | { status: "idle" }
   | { status: "sent" }
-  | { status: "error"; reason: "fields" | "rate" | "generic"; fields?: FieldErrorKey[]; values?: Record<string, string> };
+  | {
+      status: "error";
+      reason: "fields" | "rate" | "generic";
+      fields?: FieldErrorKey[];
+      values?: Record<string, string>;
+    };
 
 export async function sendContact(_prev: ContactState, formData: FormData): Promise<ContactState> {
   const locale = String(formData.get("locale") ?? "es");

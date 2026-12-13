@@ -132,11 +132,23 @@ export const en: Dict = {
     title: "What I work with",
     intro: "I pick the tool for the problem. These are the ones I use on real projects.",
     groups: [
-      { name: "Frontend", items: ["React 19", "Next.js", "TypeScript", "Vite", "Tailwind CSS", "Zustand", "React Hook Form", "Zod"] },
-      { name: "Backend", items: ["Node.js (Express)", "FastAPI", "Django / DRF", "Celery", "Redis", "REST APIs", "JWT", "Socket.io"] },
+      {
+        name: "Frontend",
+        items: ["React 19", "Next.js", "TypeScript", "Vite", "Tailwind CSS", "Zustand", "React Hook Form", "Zod"],
+      },
+      {
+        name: "Backend",
+        items: ["Node.js (Express)", "FastAPI", "Django / DRF", "Celery", "Redis", "REST APIs", "JWT", "Socket.io"],
+      },
       { name: "Data", items: ["PostgreSQL (multi-tenancy)", "MySQL", "Prisma", "SQLAlchemy", "Alembic"] },
-      { name: "Infrastructure", items: ["Docker", "Docker Compose", "Linux VPS (Ubuntu)", "Nginx", "GitHub Actions", "Cloudflare R2", "MinIO"] },
-      { name: "Automation and testing", items: ["n8n", "WhatsApp Cloud API", "Puppeteer", "Playwright", "Vitest", "Pytest"] },
+      {
+        name: "Infrastructure",
+        items: ["Docker", "Docker Compose", "Linux VPS (Ubuntu)", "Nginx", "GitHub Actions", "Cloudflare R2", "MinIO"],
+      },
+      {
+        name: "Automation and testing",
+        items: ["n8n", "WhatsApp Cloud API", "Puppeteer", "Playwright", "Vitest", "Pytest"],
+      },
       { name: "Data and AI", items: ["Python for data analysis", "PyTorch", "Statistics and inference"] },
       { name: "Ways of working", items: ["Scrum", "GitFlow", "Code review", "GitHub Projects"] },
     ],
@@ -175,8 +187,16 @@ export const en: Dict = {
   education: {
     title: "Education",
     degrees: [
-      { name: "University Technician in Computer Programming", place: "UNaB, 2024 – 2026", detail: "3-year associate degree, completed, diploma in process. GPA 9.4/10" },
-      { name: "Higher Technical Degree in Software Development", place: "IFTS N° 29, 2026 – ongoing", detail: "GPA 9.6/10" },
+      {
+        name: "University Technician in Computer Programming",
+        place: "UNaB, 2024 – 2026",
+        detail: "3-year associate degree, completed, diploma in process. GPA 9.4/10",
+      },
+      {
+        name: "Higher Technical Degree in Software Development",
+        place: "IFTS N° 29, 2026 – ongoing",
+        detail: "GPA 9.6/10",
+      },
       { name: "University Technician in Data Science", place: "UNaB, ongoing", detail: "53% completed. GPA 9.4/10" },
       { name: "Chemical Technician", place: "Technical School N° 33, Buenos Aires", detail: "" },
     ],
@@ -212,7 +232,8 @@ export const en: Dict = {
       sent: "Message sent",
       sentBody: "Thanks. I'll reply soon to the email you left.",
       errorGeneric: "The message couldn't be sent. Try again or message me on WhatsApp.",
-      errorRate: "Several messages arrived from your connection in a row. Wait a few minutes or message me on WhatsApp.",
+      errorRate:
+        "Several messages arrived from your connection in a row. Wait a few minutes or message me on WhatsApp.",
       errorFields: "Check the highlighted fields.",
     },
     direct: "Direct contact",
@@ -245,7 +266,8 @@ export const en: Dict = {
       kind: "client",
       name: "El Arca Gym",
       what: "Management system for a gym",
-      context: "The gym needed to bring members, payments, attendance and bookings together after handling them separately.",
+      context:
+        "The gym needed to bring members, payments, attendance and bookings together after handling them separately.",
       status: "production",
       role: "Tech Lead and full-stack development with the Folkode team",
       built: [
@@ -257,7 +279,19 @@ export const en: Dict = {
         "Role-based access for admins and trainers",
       ],
       next: "It is now evolving into a white-label multi-tenant SaaS for other gyms.",
-      stack: ["React 19", "TypeScript", "Vite", "Tailwind", "Node.js", "Express 5", "Prisma", "PostgreSQL", "Socket.io", "Docker", "Nginx"],
+      stack: [
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "Tailwind",
+        "Node.js",
+        "Express 5",
+        "Prisma",
+        "PostgreSQL",
+        "Socket.io",
+        "Docker",
+        "Nginx",
+      ],
       shots: [
         {
           src: "/work/el-arca-gym/panel.webp",
@@ -292,7 +326,8 @@ export const en: Dict = {
       kind: "client",
       name: "Allmart",
       what: "E-commerce and ERP for a retailer",
-      context: "A home goods retailer needed to sell online and manage inventory, suppliers and margins from one system.",
+      context:
+        "A home goods retailer needed to sell online and manage inventory, suppliers and margins from one system.",
       status: "paused",
       role: "Full-stack development with the Folkode team",
       built: [
@@ -306,10 +341,30 @@ export const en: Dict = {
       stack: ["React 19", "TypeScript", "Node.js", "Prisma", "PostgreSQL", "Cloudflare R2", "Puppeteer"],
       shots: [
         { src: "/work/allmart/tienda.webp", alt: "Allmart online store home page", width: 1600, height: 829 },
-        { src: "/work/allmart/productos.webp", alt: "Allmart back office: product record with stock and variants", width: 1600, height: 778 },
-        { src: "/work/allmart/dashboard.webp", alt: "Allmart admin dashboard with sales metrics", width: 1600, height: 458 },
-        { src: "/work/allmart/margenes.webp", alt: "Allmart back office: suppliers with sale price, cost and margin per product", width: 1296, height: 412 },
-        { src: "/work/allmart/categorias.webp", alt: "Allmart back office: catalog categories", width: 1600, height: 733 },
+        {
+          src: "/work/allmart/productos.webp",
+          alt: "Allmart back office: product record with stock and variants",
+          width: 1600,
+          height: 778,
+        },
+        {
+          src: "/work/allmart/dashboard.webp",
+          alt: "Allmart admin dashboard with sales metrics",
+          width: 1600,
+          height: 458,
+        },
+        {
+          src: "/work/allmart/margenes.webp",
+          alt: "Allmart back office: suppliers with sale price, cost and margin per product",
+          width: 1296,
+          height: 412,
+        },
+        {
+          src: "/work/allmart/categorias.webp",
+          alt: "Allmart back office: catalog categories",
+          width: 1600,
+          height: 733,
+        },
       ],
       period: "2026",
     },
@@ -318,7 +373,8 @@ export const en: Dict = {
       kind: "project",
       name: "MargenX",
       what: "Food-cost and margin SaaS for restaurants",
-      context: "When an ingredient gets more expensive, restaurants are slow to notice which recipes stopped being profitable.",
+      context:
+        "When an ingredient gets more expensive, restaurants are slow to notice which recipes stopped being profitable.",
       status: "product",
       role: "End-to-end design and development",
       built: [
@@ -327,7 +383,14 @@ export const en: Dict = {
         "Multi-business and mobile-first",
       ],
       stack: ["React 19", "Express 5", "Prisma", "PostgreSQL", "n8n", "Docker"],
-      shots: [{ src: "/work/margenx/landing.webp", alt: "MargenX website with the margin dashboard", width: 1188, height: 843 }],
+      shots: [
+        {
+          src: "/work/margenx/landing.webp",
+          alt: "MargenX website with the margin dashboard",
+          width: 1188,
+          height: 843,
+        },
+      ],
       links: { live: "https://dev.margenx.tech", repo: "https://github.com/dgimenezdeveloper/margenx" },
       period: "2026",
     },
@@ -375,7 +438,11 @@ export const en: Dict = {
       context: "Data science project on Sentinel-2 imagery from the EuroSAT dataset.",
       status: "research",
       role: "Research and modeling",
-      built: ["Exploratory analysis and baseline", "Land-use classification with neural networks", "Evaluation with Macro F1"],
+      built: [
+        "Exploratory analysis and baseline",
+        "Land-use classification with neural networks",
+        "Evaluation with Macro F1",
+      ],
       stack: ["Python", "PyTorch"],
       shots: [],
       links: {

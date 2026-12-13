@@ -28,7 +28,15 @@ export function Frame({
         <span className="frame-url">{label}</span>
         <span className="w-[2.05rem]" />
       </div>
-      <Image src={shot.src} alt={shot.alt} width={shot.width} height={shot.height} sizes={sizes} priority={priority} className={imgClassName} />
+      <Image
+        src={shot.src}
+        alt={shot.alt}
+        width={shot.width}
+        height={shot.height}
+        sizes={sizes}
+        priority={priority}
+        className={imgClassName}
+      />
     </div>
   );
 }

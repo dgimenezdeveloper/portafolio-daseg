@@ -1,7 +1,6 @@
 // Orden: variable explícita > dominio de producción de Vercel > localhost.
 const vercelProd = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL || (vercelProd ? `https://${vercelProd}` : "http://localhost:3000");
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || (vercelProd ? `https://${vercelProd}` : "http://localhost:3000");
 
 export const site = {
   url: siteUrl.replace(/\/$/, ""),

@@ -8,7 +8,13 @@ const base = (p: P) => ({
   focusable: false as const,
   ...p,
 });
-const stroke = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round", strokeLinejoin: "round" } as const;
+const stroke = {
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.8,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+} as const;
 
 export const WhatsAppIcon = (p: P) => (
   <svg viewBox="0 0 24 24" fill="currentColor" {...base(p)}>

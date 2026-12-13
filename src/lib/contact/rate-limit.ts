@@ -27,9 +27,5 @@ export const contactLimiter = createRateLimiter({ limit: 5, windowMs: 10 * 60 * 
 
 /** Detrás de Nginx: `proxy_set_header X-Real-IP $remote_addr;` */
 export function clientIp(h: Headers) {
-  return (
-    h.get("x-real-ip")?.trim() ||
-    h.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-    "unknown"
-  );
+  return h.get("x-real-ip")?.trim() || h.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
 }

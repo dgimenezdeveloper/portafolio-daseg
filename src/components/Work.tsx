@@ -36,7 +36,17 @@ export function WorkLinks({ work, t }: { work: Work; t: Dict["record"] }) {
 }
 
 /** Ficha del trabajo, al estilo de un registro de lote. */
-export function WorkRecord({ work, t, status, compact = false }: { work: Work; t: Dict["record"]; status: string; compact?: boolean }) {
+export function WorkRecord({
+  work,
+  t,
+  status,
+  compact = false,
+}: {
+  work: Work;
+  t: Dict["record"];
+  status: string;
+  compact?: boolean;
+}) {
   return (
     <dl className="record">
       <dt>{t.status}</dt>

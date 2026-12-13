@@ -51,10 +51,13 @@ export function PathTimeline({ children, steps }: { children: ReactNode; steps: 
 
   return (
     <ol ref={ref} className="relative mt-12 grid md:grid-cols-4">
-      <span aria-hidden="true" className="absolute top-2 bottom-0 left-1 w-px bg-rule md:top-0 md:right-0 md:bottom-auto md:left-0 md:h-px md:w-auto" />
       <span
         aria-hidden="true"
-        className="path-progress absolute top-2 bottom-0 left-1 w-px bg-endpoint md:top-0 md:right-0 md:bottom-auto md:left-0 md:h-px md:w-auto"
+        className="bg-rule absolute top-2 bottom-0 left-1 w-px md:top-0 md:right-0 md:bottom-auto md:left-0 md:h-px md:w-auto"
+      />
+      <span
+        aria-hidden="true"
+        className="path-progress bg-endpoint absolute top-2 bottom-0 left-1 w-px md:top-0 md:right-0 md:bottom-auto md:left-0 md:h-px md:w-auto"
       />
       {children}
     </ol>

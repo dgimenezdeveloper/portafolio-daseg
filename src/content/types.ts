@@ -1,11 +1,5 @@
 export type WorkSlug =
-  | "el-arca-gym"
-  | "plataforma-logistica"
-  | "allmart"
-  | "margenx"
-  | "pymio"
-  | "luminova"
-  | "eurosat-ai-lab";
+  "el-arca-gym" | "plataforma-logistica" | "allmart" | "margenx" | "pymio" | "luminova" | "eurosat-ai-lab";
 
 export type WorkStatus = "production" | "ongoing" | "paused" | "delivered" | "product" | "research";
 

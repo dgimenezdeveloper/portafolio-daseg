@@ -90,11 +90,15 @@ export default async function LocaleLayout({
   const t = getDict(locale as Locale);
 
   return (
-    <html lang={locale === "es" ? "es-AR" : "en"} className={`${schibsted.variable} ${archivo.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+    <html
+      lang={locale === "es" ? "es-AR" : "en"}
+      className={`${schibsted.variable} ${archivo.variable} ${jetbrains.variable}`}
+      suppressHydrationWarning
+    >
       <body>
         <a
           href="#main"
-          className="sr-only z-50 rounded-md bg-ink px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+          className="bg-ink text-paper sr-only z-50 rounded-md px-4 py-2 focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
         >
           {t.skip}
         </a>

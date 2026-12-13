@@ -17,14 +17,14 @@ export function Hero({ t, locale }: { t: Dict; locale: Locale }) {
 
       <div className="wrap grid items-start gap-x-12 gap-y-12 pt-12 pb-20 sm:pt-16 lg:grid-cols-12 lg:pt-20 lg:pb-28">
         <div className="lg:col-span-6 lg:pt-6">
-          <p className="flex items-center gap-3 text-graphite">
+          <p className="text-graphite flex items-center gap-3">
             <Image
               src="/work/dario.webp"
               alt=""
               width={44}
               height={44}
               priority
-              className="size-11 rounded-full border border-rule bg-surface object-cover object-top"
+              className="border-rule bg-surface size-11 rounded-full border object-cover object-top"
             />
             {t.hero.intro}
           </p>
@@ -57,8 +57,6 @@ export function Hero({ t, locale }: { t: Dict; locale: Locale }) {
               {t.hero.cta.cv}
             </a>
           </div>
-
-
         </div>
 
         <div className="lg:col-span-6 lg:col-start-7 lg:row-span-2 lg:row-start-1">
@@ -66,10 +64,10 @@ export function Hero({ t, locale }: { t: Dict; locale: Locale }) {
         </div>
 
         <div className="lg:col-span-6">
-          <dl className="grid gap-x-8 gap-y-5 border-t border-rule pt-6 sm:grid-cols-3">
+          <dl className="border-rule grid gap-x-8 gap-y-5 border-t pt-6 sm:grid-cols-3">
             {t.hero.facts.map((f) => (
               <div key={f.label}>
-                <dt className="text-sm text-graphite">{f.label}</dt>
+                <dt className="text-graphite text-sm">{f.label}</dt>
                 <dd className="mt-1 text-[0.95rem] leading-snug">{f.value}</dd>
               </div>
             ))}

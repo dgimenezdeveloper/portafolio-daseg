@@ -25,10 +25,14 @@ export function Header({ t }: { t: Dict }) {
         </Link>
 
         <nav aria-label={t.nav.home === "Inicio" ? "Principal" : "Main"} className="hidden lg:block">
-          <ul className="flex items-center gap-7 text-[0.95rem] text-graphite">
+          <ul className="text-graphite flex items-center gap-7 text-[0.95rem]">
             {items.map((item) => (
               <li key={item.hash}>
-                <Link href={{ pathname: "/", hash: item.hash }} data-section={item.hash} className="nav-link hover:text-ink">
+                <Link
+                  href={{ pathname: "/", hash: item.hash }}
+                  data-section={item.hash}
+                  className="nav-link hover:text-ink"
+                >
                   {item.label}
                 </Link>
               </li>

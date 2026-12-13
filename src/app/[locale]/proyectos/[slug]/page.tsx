@@ -58,14 +58,16 @@ export default async function WorkPage({ params }: Props) {
 
   return (
     <article className="wrap pt-10 pb-20 lg:pt-14 lg:pb-28">
-      <Link href={{ pathname: "/", hash: "proyectos" }} className="link inline-flex items-center gap-2 text-graphite">
+      <Link href={{ pathname: "/", hash: "proyectos" }} className="link text-graphite inline-flex items-center gap-2">
         <ArrowLeftIcon />
         {t.record.back}
       </Link>
 
       <header className="mt-8 grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <p className="text-graphite">{work.kind === "client" ? (work.nda ? t.cases.nda : t.cases.title) : t.projects.title}</p>
+          <p className="text-graphite">
+            {work.kind === "client" ? (work.nda ? t.cases.nda : t.cases.title) : t.projects.title}
+          </p>
           <h1 className="display mt-3">{work.name}</h1>
           <p className="lede mt-5">{work.what}</p>
           <p className="mt-6 max-w-2xl">{work.context}</p>
@@ -75,19 +77,21 @@ export default async function WorkPage({ params }: Props) {
         </div>
       </header>
 
-      <section aria-labelledby="built-title" className="mt-16 grid gap-10 border-t border-rule pt-10 lg:grid-cols-12">
-        <h2 id="built-title" className="h3 lg:col-span-4">{t.record.built}</h2>
+      <section aria-labelledby="built-title" className="border-rule mt-16 grid gap-10 border-t pt-10 lg:grid-cols-12">
+        <h2 id="built-title" className="h3 lg:col-span-4">
+          {t.record.built}
+        </h2>
         <div className="lg:col-span-8">
           <ul className="space-y-3">
             {work.built.map((b) => (
               <li key={b} className="flex gap-3">
-                <span aria-hidden="true" className="mt-[0.6em] size-1.5 shrink-0 rounded-full bg-endpoint" />
+                <span aria-hidden="true" className="bg-endpoint mt-[0.6em] size-1.5 shrink-0 rounded-full" />
                 {b}
               </li>
             ))}
           </ul>
           {work.next && (
-            <p className="mt-8 border-l-2 border-endpoint pl-4">
+            <p className="border-endpoint mt-8 border-l-2 pl-4">
               <span className="font-semibold">{t.record.next}. </span>
               {work.next}
             </p>
@@ -98,7 +102,7 @@ export default async function WorkPage({ params }: Props) {
       {work.nda && (
         <section className="mt-16">
           <LogisticsDiagram locale={locale} title={t.record.diagramTitle} />
-          <p className="mt-4 max-w-2xl text-[0.95rem] text-graphite">{t.record.ndaNote}</p>
+          <p className="text-graphite mt-4 max-w-2xl text-[0.95rem]">{t.record.ndaNote}</p>
         </section>
       )}
 
@@ -112,13 +116,13 @@ export default async function WorkPage({ params }: Props) {
                 sizes={i === 0 ? "(min-width: 1152px) 1152px, 100vw" : "(min-width: 768px) 560px, 100vw"}
                 priority={i === 0}
               />
-              <figcaption className="mt-3 text-sm text-graphite">{shot.alt}</figcaption>
+              <figcaption className="text-graphite mt-3 text-sm">{shot.alt}</figcaption>
             </figure>
           ))}
         </section>
       )}
 
-      <aside className="mt-20 flex flex-col gap-6 rounded-xl border border-rule bg-surface p-8 sm:flex-row sm:items-center sm:justify-between">
+      <aside className="border-rule bg-surface mt-20 flex flex-col gap-6 rounded-xl border p-8 sm:flex-row sm:items-center sm:justify-between">
         <p className="h3">{t.record.talk}</p>
         <div className="flex flex-wrap gap-3">
           <Link href={{ pathname: "/", hash: "contacto" }} className="btn btn-primary">
@@ -136,10 +140,10 @@ export default async function WorkPage({ params }: Props) {
         </div>
       </aside>
 
-      <nav aria-label={t.nav.projects} className="mt-12 border-t border-rule pt-6">
+      <nav aria-label={t.nav.projects} className="border-rule mt-12 border-t pt-6">
         <Link href={{ pathname: "/proyectos/[slug]", params: { slug: next.slug } }} className="group block">
-          <span className="text-sm text-graphite">{locale === "es" ? "Siguiente" : "Next"}</span>
-          <span className="block text-2xl font-semibold transition-colors group-hover:text-endpoint">{next.name}</span>
+          <span className="text-graphite text-sm">{locale === "es" ? "Siguiente" : "Next"}</span>
+          <span className="group-hover:text-endpoint block text-2xl font-semibold transition-colors">{next.name}</span>
         </Link>
       </nav>
 

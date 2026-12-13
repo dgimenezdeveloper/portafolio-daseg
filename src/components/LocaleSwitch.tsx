@@ -18,7 +18,7 @@ export function LocaleSwitch({ label, otherName }: { label: string; otherName: s
       hrefLang={other}
       lang={other}
       title={`${label}: ${otherName}`}
-      className="grid h-10 min-w-10 place-items-center rounded-md px-2 text-sm font-semibold text-graphite transition-colors hover:text-ink"
+      className="text-graphite hover:text-ink grid h-10 min-w-10 place-items-center rounded-md px-2 text-sm font-semibold transition-colors"
     >
       {other.toUpperCase()}
       <span className="sr-only"> ({otherName})</span>

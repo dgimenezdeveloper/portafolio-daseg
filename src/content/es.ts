@@ -132,11 +132,23 @@ export const es: Dict = {
     title: "Con qué trabajo",
     intro: "Elijo la herramienta según el problema. Estas son las que uso en proyectos reales.",
     groups: [
-      { name: "Frontend", items: ["React 19", "Next.js", "TypeScript", "Vite", "Tailwind CSS", "Zustand", "React Hook Form", "Zod"] },
-      { name: "Backend", items: ["Node.js (Express)", "FastAPI", "Django / DRF", "Celery", "Redis", "APIs REST", "JWT", "Socket.io"] },
+      {
+        name: "Frontend",
+        items: ["React 19", "Next.js", "TypeScript", "Vite", "Tailwind CSS", "Zustand", "React Hook Form", "Zod"],
+      },
+      {
+        name: "Backend",
+        items: ["Node.js (Express)", "FastAPI", "Django / DRF", "Celery", "Redis", "APIs REST", "JWT", "Socket.io"],
+      },
       { name: "Datos", items: ["PostgreSQL (multi-tenancy)", "MySQL", "Prisma", "SQLAlchemy", "Alembic"] },
-      { name: "Infraestructura", items: ["Docker", "Docker Compose", "VPS Linux (Ubuntu)", "Nginx", "GitHub Actions", "Cloudflare R2", "MinIO"] },
-      { name: "Automatización y testing", items: ["n8n", "WhatsApp Cloud API", "Puppeteer", "Playwright", "Vitest", "Pytest"] },
+      {
+        name: "Infraestructura",
+        items: ["Docker", "Docker Compose", "VPS Linux (Ubuntu)", "Nginx", "GitHub Actions", "Cloudflare R2", "MinIO"],
+      },
+      {
+        name: "Automatización y testing",
+        items: ["n8n", "WhatsApp Cloud API", "Puppeteer", "Playwright", "Vitest", "Pytest"],
+      },
       { name: "Datos e IA", items: ["Python para análisis de datos", "PyTorch", "Estadística e inferencia"] },
       { name: "Forma de trabajo", items: ["Scrum", "GitFlow", "Code review", "GitHub Projects"] },
     ],
@@ -175,9 +187,21 @@ export const es: Dict = {
   education: {
     title: "Formación",
     degrees: [
-      { name: "Técnico Universitario en Programación", place: "UNaB, 2024 – 2026", detail: "Carrera completa, título en trámite. Promedio 9,4" },
-      { name: "Tecnicatura Superior en Desarrollo de Software", place: "IFTS N° 29, 2026 – en curso", detail: "Promedio 9,6" },
-      { name: "Tecnicatura Universitaria en Ciencias de Datos", place: "UNaB, en curso", detail: "53 % de avance. Promedio 9,4" },
+      {
+        name: "Técnico Universitario en Programación",
+        place: "UNaB, 2024 – 2026",
+        detail: "Carrera completa, título en trámite. Promedio 9,4",
+      },
+      {
+        name: "Tecnicatura Superior en Desarrollo de Software",
+        place: "IFTS N° 29, 2026 – en curso",
+        detail: "Promedio 9,6",
+      },
+      {
+        name: "Tecnicatura Universitaria en Ciencias de Datos",
+        place: "UNaB, en curso",
+        detail: "53 % de avance. Promedio 9,4",
+      },
       { name: "Técnico Químico", place: "E.T. N° 33 Fundición Maestranza del Plumerillo", detail: "" },
     ],
     coursesTitle: "Cursos",
@@ -258,7 +282,19 @@ export const es: Dict = {
         "Permisos por rol para administración y entrenadores",
       ],
       next: "Hoy evoluciona a una plataforma SaaS multi-tenant de marca blanca para otros gimnasios.",
-      stack: ["React 19", "TypeScript", "Vite", "Tailwind", "Node.js", "Express 5", "Prisma", "PostgreSQL", "Socket.io", "Docker", "Nginx"],
+      stack: [
+        "React 19",
+        "TypeScript",
+        "Vite",
+        "Tailwind",
+        "Node.js",
+        "Express 5",
+        "Prisma",
+        "PostgreSQL",
+        "Socket.io",
+        "Docker",
+        "Nginx",
+      ],
       shots: [
         {
           src: "/work/el-arca-gym/panel.webp",
@@ -274,7 +310,8 @@ export const es: Dict = {
       kind: "client",
       name: "Plataforma de logística",
       what: "Sistema de logística para una empresa de ingeniería en telecomunicaciones",
-      context: "Una empresa de ingeniería en telecomunicaciones necesitaba una plataforma propia para su operación logística.",
+      context:
+        "Una empresa de ingeniería en telecomunicaciones necesitaba una plataforma propia para su operación logística.",
       status: "ongoing",
       role: "Definí la arquitectura técnica, el modelo de datos y la infraestructura",
       built: [
@@ -293,7 +330,8 @@ export const es: Dict = {
       kind: "client",
       name: "Allmart",
       what: "E-commerce y ERP para un comercio minorista",
-      context: "Un comercio de artículos para el hogar necesitaba vender online y manejar stock, proveedores y márgenes desde un mismo sistema.",
+      context:
+        "Un comercio de artículos para el hogar necesitaba vender online y manejar stock, proveedores y márgenes desde un mismo sistema.",
       status: "paused",
       role: "Desarrollo full-stack con el equipo de Folkode",
       built: [
@@ -307,10 +345,30 @@ export const es: Dict = {
       stack: ["React 19", "TypeScript", "Node.js", "Prisma", "PostgreSQL", "Cloudflare R2", "Puppeteer"],
       shots: [
         { src: "/work/allmart/tienda.webp", alt: "Portada de la tienda online de Allmart", width: 1600, height: 829 },
-        { src: "/work/allmart/productos.webp", alt: "Back-office de Allmart: ficha de producto con stock y variantes", width: 1600, height: 778 },
-        { src: "/work/allmart/dashboard.webp", alt: "Dashboard administrativo de Allmart con métricas de ventas", width: 1600, height: 458 },
-        { src: "/work/allmart/margenes.webp", alt: "Back-office de Allmart: proveedores con precio de venta, costo y margen por producto", width: 1296, height: 412 },
-        { src: "/work/allmart/categorias.webp", alt: "Back-office de Allmart: categorías del catálogo", width: 1600, height: 733 },
+        {
+          src: "/work/allmart/productos.webp",
+          alt: "Back-office de Allmart: ficha de producto con stock y variantes",
+          width: 1600,
+          height: 778,
+        },
+        {
+          src: "/work/allmart/dashboard.webp",
+          alt: "Dashboard administrativo de Allmart con métricas de ventas",
+          width: 1600,
+          height: 458,
+        },
+        {
+          src: "/work/allmart/margenes.webp",
+          alt: "Back-office de Allmart: proveedores con precio de venta, costo y margen por producto",
+          width: 1296,
+          height: 412,
+        },
+        {
+          src: "/work/allmart/categorias.webp",
+          alt: "Back-office de Allmart: categorías del catálogo",
+          width: 1600,
+          height: 733,
+        },
       ],
       period: "2026",
     },
@@ -319,7 +377,8 @@ export const es: Dict = {
       kind: "project",
       name: "MargenX",
       what: "SaaS de costeo y márgenes para gastronomía",
-      context: "Cuando sube un insumo, los locales gastronómicos tardan en darse cuenta de que algunas recetas dejaron de ser rentables.",
+      context:
+        "Cuando sube un insumo, los locales gastronómicos tardan en darse cuenta de que algunas recetas dejaron de ser rentables.",
       status: "product",
       role: "Diseño y desarrollo completo",
       built: [
@@ -328,7 +387,14 @@ export const es: Dict = {
         "Multiempresa y pensado primero para el celular",
       ],
       stack: ["React 19", "Express 5", "Prisma", "PostgreSQL", "n8n", "Docker"],
-      shots: [{ src: "/work/margenx/landing.webp", alt: "Sitio de MargenX con el panel de márgenes", width: 1188, height: 843 }],
+      shots: [
+        {
+          src: "/work/margenx/landing.webp",
+          alt: "Sitio de MargenX con el panel de márgenes",
+          width: 1188,
+          height: 843,
+        },
+      ],
       links: { live: "https://dev.margenx.tech", repo: "https://github.com/dgimenezdeveloper/margenx" },
       period: "2026",
     },
@@ -364,7 +430,9 @@ export const es: Dict = {
         "Aislamiento multi-tenant por esquemas en PostgreSQL",
       ],
       stack: ["Django", "django-tenants", "PostgreSQL"],
-      shots: [{ src: "/work/luminova/deposito.webp", alt: "Luminova: selección de depósito", width: 1600, height: 868 }],
+      shots: [
+        { src: "/work/luminova/deposito.webp", alt: "Luminova: selección de depósito", width: 1600, height: 868 },
+      ],
       links: { repo: "https://github.com/dgimenezdeveloper/refactor_luminova" },
       period: "2025",
     },

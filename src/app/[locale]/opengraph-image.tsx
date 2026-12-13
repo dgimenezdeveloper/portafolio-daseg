@@ -16,6 +16,9 @@ export default async function Image({ params }: { params: Promise<{ locale: Loca
   return renderOg({
     kicker: t.hero.intro,
     title: t.hero.title,
-    footer: locale === "es" ? "Sistemas de gestión, e-commerce y automatización" : "Operations software, e-commerce and automation",
+    footer:
+      locale === "es"
+        ? "Sistemas de gestión, e-commerce y automatización"
+        : "Operations software, e-commerce and automation",
   });
 }

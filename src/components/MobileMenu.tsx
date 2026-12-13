@@ -25,7 +25,7 @@ export function MobileMenu({ items, openLabel, closeLabel }: { items: Item[]; op
         aria-controls={id}
         aria-label={open ? closeLabel : openLabel}
         onClick={() => setOpen((v) => !v)}
-        className="grid size-10 place-items-center rounded-md text-ink"
+        className="text-ink grid size-10 place-items-center rounded-md"
       >
         {open ? <CloseIcon /> : <MenuIcon />}
       </button>
@@ -33,7 +33,7 @@ export function MobileMenu({ items, openLabel, closeLabel }: { items: Item[]; op
         id={id}
         hidden={!open}
         aria-label={openLabel}
-        className="absolute inset-x-0 top-full border-b border-rule bg-paper"
+        className="border-rule bg-paper absolute inset-x-0 top-full border-b"
       >
         <ul className="wrap flex flex-col py-2">
           {items.map((item) => (
@@ -41,7 +41,7 @@ export function MobileMenu({ items, openLabel, closeLabel }: { items: Item[]; op
               <Link
                 href={{ pathname: "/", hash: item.hash }}
                 onClick={() => setOpen(false)}
-                className="block border-t border-rule py-3 text-lg font-medium first:border-t-0"
+                className="border-rule block border-t py-3 text-lg font-medium first:border-t-0"
               >
                 {item.label}
               </Link>

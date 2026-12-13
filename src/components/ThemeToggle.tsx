@@ -9,7 +9,11 @@ const subscribe = () => () => {};
 export function ThemeToggle({ toLight, toDark }: { toLight: string; toDark: string }) {
   const { resolvedTheme, setTheme } = useTheme();
   // Evita desajuste de hidratación: en el servidor no sabemos el tema.
-  const mounted = useSyncExternalStore(subscribe, () => true, () => false);
+  const mounted = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
   const isDark = mounted && resolvedTheme === "dark";
   const label = isDark ? toLight : toDark;
 
@@ -38,7 +42,7 @@ export function ThemeToggle({ toLight, toDark }: { toLight: string; toDark: stri
       onClick={toggle}
       aria-label={label}
       title={label}
-      className="grid size-10 place-items-center rounded-md text-graphite transition-colors hover:text-ink"
+      className="text-graphite hover:text-ink grid size-10 place-items-center rounded-md transition-colors"
     >
       <span className="transition-transform duration-500 hover:rotate-45">{isDark ? <SunIcon /> : <MoonIcon />}</span>
     </button>
