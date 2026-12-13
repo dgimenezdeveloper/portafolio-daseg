@@ -295,7 +295,7 @@ export function MarginDemo({ t, locale }: { t: Dict["demo"]; locale: string }) {
           {log.map((l) => (
             <li key={l.id} className="log-line flex gap-2">
               <span className="shrink-0 text-[#8aa0ad]">{l.time}</span>
-              <span className={l.tone === "alert" ? "text-[#ff7aa8]" : l.tone === "ok" ? "text-[#6cc6a1]" : ""}>
+              <span className={l.tone === "alert" ? "text-[#f28b82]" : l.tone === "ok" ? "text-[#6cc6a1]" : ""}>
                 {l.text}
               </span>
             </li>

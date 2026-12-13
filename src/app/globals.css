@@ -4,9 +4,11 @@
 
 /*
  * Tokens — concepto "trazabilidad".
- * Tinta petróleo + papel frío; el acento es el magenta de la fenolftaleína
- * (el punto final de una titulación). Se usa poco: acción principal, foco y
- * el paso activo del flujo.
+ * Tinta petróleo + papel frío; el acento es el azul de LinkedIn (#0A66C2 en
+ * claro, #70B5F9 en oscuro) para que el sitio, el perfil y el CV se lean como
+ * una misma marca. Se usa poco: acción principal, foco y el paso activo.
+ * --alert es aparte: un rojo apagado solo para estados de error o de margen
+ * bajo, así una alerta no se confunde con algo seleccionado.
  */
 :root {
   --paper: #f2f4f1;
@@ -15,9 +17,11 @@
   --ink: #0e1c26;
   --graphite: #56626c;
   --rule: #d3dad5;
-  --endpoint: #c2185b;
+  --endpoint: #0a66c2;
   --endpoint-ink: #ffffff;
-  --endpoint-wash: #c2185b17;
+  --endpoint-wash: #0a66c217;
+  --alert: #b3261e;
+  --alert-wash: #b3261e14;
   --ok: #1d6b4f;
   --grid: #0e1c260f;
   --shadow-frame: 0 1px 0 #ffffff inset, 0 1px 2px #0e1c2614, 0 30px 60px -32px #0e1c2666;
@@ -33,9 +37,11 @@
   --ink: #eaf0ee;
   --graphite: #93a6b1;
   --rule: #1f3a48;
-  --endpoint: #ff4d8d;
+  --endpoint: #70b5f9;
   --endpoint-ink: #0a1821;
-  --endpoint-wash: #ff4d8d24;
+  --endpoint-wash: #70b5f924;
+  --alert: #f28b82;
+  --alert-wash: #f28b8222;
   --ok: #6cd3a8;
   --grid: #eaf0ee0b;
   --shadow-frame: 0 0 0 1px #ffffff0d, 0 1px 0 #ffffff14 inset, 0 40px 80px -40px #000000;
@@ -51,6 +57,8 @@
   --color-endpoint: var(--endpoint);
   --color-endpoint-ink: var(--endpoint-ink);
   --color-endpoint-wash: var(--endpoint-wash);
+  --color-alert: var(--alert);
+  --color-alert-wash: var(--alert-wash);
   --color-ok: var(--ok);
   --color-surface-2: var(--surface-2);
   --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
@@ -185,7 +193,7 @@
     border-color: var(--ink);
   }
 
-  /* Subrayado que "vira" de gris a magenta de izquierda a derecha. */
+  /* Subrayado que "vira" de gris al color de acento de izquierda a derecha. */
   .link {
     background:
       linear-gradient(var(--endpoint), var(--endpoint)) 0 100% / 0% 1.5px no-repeat,
@@ -327,7 +335,7 @@
   transform: translateX(-50%) scale(1);
 }
 
-/* Trayectoria: el riel se "titula" de magenta según el scroll. */
+/* Trayectoria: el riel se "titula" con el color de acento según el scroll. */
 .path-progress {
   transform-origin: top;
   transform: scaleY(var(--p, 0));
@@ -424,16 +432,16 @@
     background-color 0.3s var(--ease);
 }
 .demo-row[data-below="true"] .demo-bar {
-  background: var(--endpoint);
+  background: var(--alert);
 }
 .demo-row[data-below="true"] .demo-pct {
-  color: var(--endpoint);
+  color: var(--alert);
 }
 .demo-row {
   transition: background-color 0.3s;
 }
 .demo-row[data-below="true"] {
-  background: var(--endpoint-wash);
+  background: var(--alert-wash);
 }
 .log-line {
   animation: log-in 0.35s var(--ease) both;

@@ -6,7 +6,7 @@ import type { Dict } from "@/content";
 import { HONEYPOT_FIELD } from "@/lib/contact/schema";
 
 const fieldClass =
-  "mt-1.5 block w-full rounded-md border border-rule bg-surface px-3.5 py-2.5 text-ink placeholder:text-graphite/70 aria-[invalid=true]:border-endpoint";
+  "mt-1.5 block w-full rounded-md border border-rule bg-surface px-3.5 py-2.5 text-ink placeholder:text-graphite/70 aria-[invalid=true]:border-alert";
 
 export function ContactForm({
   t,
@@ -69,7 +69,7 @@ export function ContactForm({
           ref={statusRef}
           tabIndex={-1}
           role="alert"
-          className="border-endpoint bg-endpoint-wash rounded-md border px-4 py-3"
+          className="border-alert bg-alert-wash rounded-md border px-4 py-3"
         >
           {err.reason === "fields" ? t.errorFields : err.reason === "rate" ? t.errorRate : t.errorGeneric}
         </div>
@@ -93,7 +93,7 @@ export function ContactForm({
             className={fieldClass}
           />
           {invalid("name") && (
-            <p id="cf-name-err" className="text-endpoint mt-1 text-sm">
+            <p id="cf-name-err" className="text-alert mt-1 text-sm">
               {validation.name}
             </p>
           )}
@@ -115,7 +115,7 @@ export function ContactForm({
             className={fieldClass}
           />
           {invalid("email") && (
-            <p id="cf-email-err" className="text-endpoint mt-1 text-sm">
+            <p id="cf-email-err" className="text-alert mt-1 text-sm">
               {validation.email}
             </p>
           )}
@@ -157,7 +157,7 @@ export function ContactForm({
           ))}
         </div>
         {invalid("topic") && (
-          <p id="cf-topic-err" className="text-endpoint mt-1 text-sm">
+          <p id="cf-topic-err" className="text-alert mt-1 text-sm">
             {validation.topic}
           </p>
         )}
@@ -183,7 +183,7 @@ export function ContactForm({
           className={fieldClass}
         />
         {invalid("message") && (
-          <p id="cf-message-err" className="text-endpoint mt-1 text-sm">
+          <p id="cf-message-err" className="text-alert mt-1 text-sm">
             {validation.message}
           </p>
         )}

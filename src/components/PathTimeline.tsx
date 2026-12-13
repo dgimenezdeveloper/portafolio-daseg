@@ -3,7 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 
 /**
- * Riel de la trayectoria que se llena de magenta con el scroll, como una
+ * Riel de la trayectoria que se llena del color de acento con el scroll, como una
  * titulación que avanza hasta su punto final. Escribe una CSS var: sin re-render.
  */
 export function PathTimeline({ children, steps }: { children: ReactNode; steps: number }) {

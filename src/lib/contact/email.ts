@@ -33,7 +33,7 @@ export function renderEmail(data: ContactInput, locale: string) {
         `<tr><td style="padding:6px 12px 6px 0;color:#5b6670;border-top:1px solid #d5dbd6;width:140px">${k}</td><td style="padding:6px 0;border-top:1px solid #d5dbd6">${escapeHtml(v)}</td></tr>`,
     )
     .join("")}</table>
-<p style="white-space:pre-wrap;line-height:1.6;border-left:3px solid #c2185b;padding-left:12px;margin-top:20px">${escapeHtml(data.message)}</p>
+<p style="white-space:pre-wrap;line-height:1.6;border-left:3px solid #0a66c2;padding-left:12px;margin-top:20px">${escapeHtml(data.message)}</p>
 </div>`;
   const text = `${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\n${data.message}`;
   return { html, text, subject: `Portfolio: ${data.name} (${topicLabel[data.topic]})` };
