@@ -286,7 +286,12 @@ export function MarginDemo({ t, locale }: { t: Dict["demo"]; locale: string }) {
           )}
         </div>
         <ol className="min-h-[6.5rem] space-y-0.5 font-mono text-[0.76rem] leading-relaxed" aria-label={t.logTitle}>
-          {log.length === 0 && <li className="text-[#8aa0ad]">$ _</li>}
+          {log.length === 0 && (
+            <>
+              <li className="text-[#8aa0ad]">{t.log.idle.replace("{n}", String(t.recipes.length))}</li>
+              <li className="text-[#8aa0ad]">$ _</li>
+            </>
+          )}
           {log.map((l) => (
             <li key={l.id} className="log-line flex gap-2">
               <span className="shrink-0 text-[#8aa0ad]">{l.time}</span>

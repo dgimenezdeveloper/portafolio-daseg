@@ -47,6 +47,7 @@ export const es: Dict = {
     summary: "{n} de 3 recetas recalculadas en {ms} ms",
     logTitle: "Eventos",
     log: {
+      idle: "GET /api/recetas 200: {n} recetas, todas sobre el mínimo",
       patch: "PATCH /api/insumos/carne-picada 200",
       recalc: "recálculo en cascada: {n} recetas",
       below: "{recipe}: margen {m} < {min}",

@@ -66,7 +66,8 @@ export interface Dict {
     unaffected: string;
     summary: string;
     logTitle: string;
-    log: { patch: string; recalc: string; below: string; alert: string; ok: string };
+    /** idle: línea inicial del log, antes de cualquier cambio de precio. */
+    log: { idle: string; patch: string; recalc: string; below: string; alert: string; ok: string };
     alertLive: string;
     reset: string;
     viewCase: string;
