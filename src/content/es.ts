@@ -443,6 +443,14 @@ export const es: Dict = {
           height: 843,
         },
       ],
+      promo: {
+        src: "/work/margenx/promo.mp4",
+        poster: "/work/margenx/promo-poster.webp",
+        width: 1920,
+        height: 1080,
+        caption:
+          "Presentación de MargenX en un minuto: costo exacto por receta, recálculo y alertas automáticas, venta rápida con ticket y reporte semanal de ganancia.",
+      },
       video: {
         src: "/work/margenx/demo.mp4",
         poster: "/work/margenx/demo-poster.webp",

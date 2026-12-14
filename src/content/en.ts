@@ -439,6 +439,14 @@ export const en: Dict = {
           height: 843,
         },
       ],
+      promo: {
+        src: "/work/margenx/promo.mp4",
+        poster: "/work/margenx/promo-poster.webp",
+        width: 1920,
+        height: 1080,
+        caption:
+          "MargenX in one minute: exact cost per recipe, automatic recalculation and alerts, quick sales with a receipt and a weekly profit report.",
+      },
       video: {
         src: "/work/margenx/demo.mp4",
         poster: "/work/margenx/demo-poster.webp",

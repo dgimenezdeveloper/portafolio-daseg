@@ -4,6 +4,7 @@ import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { getDict, getWork, workSlugs } from "@/content";
+import type { WorkVideo } from "@/content/types";
 import { alternatesFor, absolute, jsonLdString } from "@/lib/seo";
 import { site, whatsappLink } from "@/lib/site";
 import { WorkRecord } from "@/components/Work";
@@ -77,6 +78,12 @@ export default async function WorkPage({ params }: Props) {
         </div>
       </header>
 
+      {work.promo && (
+        <section className="mt-16">
+          <WorkVideoPlayer video={work.promo} />
+        </section>
+      )}
+
       <section aria-labelledby="built-title" className="border-rule mt-16 grid gap-10 border-t pt-10 lg:grid-cols-12">
         <h2 id="built-title" className="h3 lg:col-span-4">
           {t.record.built}
@@ -111,20 +118,7 @@ export default async function WorkPage({ params }: Props) {
           <h2 id="video-title" className="h3">
             {t.record.video}
           </h2>
-          <figure className="mt-6">
-            <video
-              controls
-              playsInline
-              preload="none"
-              poster={work.video.poster}
-              width={work.video.width}
-              height={work.video.height}
-              className="border-rule bg-surface aspect-video h-auto w-full rounded-xl border"
-            >
-              <source src={work.video.src} type="video/mp4" />
-            </video>
-            <figcaption className="text-graphite mt-3 max-w-3xl text-sm">{work.video.caption}</figcaption>
-          </figure>
+          <WorkVideoPlayer video={work.video} className="mt-6" />
         </section>
       )}
 
@@ -171,5 +165,24 @@ export default async function WorkPage({ params }: Props) {
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
     </article>
+  );
+}
+
+function WorkVideoPlayer({ video, className = "" }: { video: WorkVideo; className?: string }) {
+  return (
+    <figure className={className}>
+      <video
+        controls
+        playsInline
+        preload="none"
+        poster={video.poster}
+        width={video.width}
+        height={video.height}
+        className="border-rule bg-surface aspect-video h-auto w-full rounded-xl border"
+      >
+        <source src={video.src} type="video/mp4" />
+      </video>
+      <figcaption className="text-graphite mt-3 max-w-3xl text-sm">{video.caption}</figcaption>
+    </figure>
   );
 }

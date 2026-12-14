@@ -10,6 +10,14 @@ export interface Shot {
   height: number;
 }
 
+export interface WorkVideo {
+  src: string;
+  poster: string;
+  width: number;
+  height: number;
+  caption: string;
+}
+
 export interface Work {
   slug: WorkSlug;
   kind: "client" | "project";
@@ -24,8 +32,10 @@ export interface Work {
   next?: string;
   stack: string[];
   shots: Shot[];
+  /** Promo corta, arriba del caso. Mismo formato que video. */
+  promo?: WorkVideo;
   /** Video alojado en public/work/<slug>/ (MP4 H.264 con faststart) y su portada. */
-  video?: { src: string; poster: string; width: number; height: number; caption: string };
+  video?: WorkVideo;
   links?: { live?: string; repo?: string; demo?: string };
   nda?: boolean;
   period: string;
