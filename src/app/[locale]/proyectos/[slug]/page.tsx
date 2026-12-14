@@ -4,13 +4,13 @@ import { setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
 import { getDict, getWork, workSlugs } from "@/content";
-import type { WorkVideo } from "@/content/types";
 import { alternatesFor, absolute, jsonLdString } from "@/lib/seo";
 import { site, whatsappLink } from "@/lib/site";
 import { WorkRecord } from "@/components/Work";
 import { LogisticsDiagram } from "@/components/LogisticsDiagram";
 import { Frame, frameLabel } from "@/components/Frame";
 import { ArrowLeftIcon, WhatsAppIcon } from "@/components/Icons";
+import { WorkVideoPlayer } from "@/components/WorkVideoPlayer";
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> };
 
@@ -165,24 +165,5 @@ export default async function WorkPage({ params }: Props) {
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(jsonLd) }} />
     </article>
-  );
-}
-
-function WorkVideoPlayer({ video, className = "" }: { video: WorkVideo; className?: string }) {
-  return (
-    <figure className={className}>
-      <video
-        controls
-        playsInline
-        preload="none"
-        poster={video.poster}
-        width={video.width}
-        height={video.height}
-        className="border-rule bg-surface aspect-video h-auto w-full rounded-xl border"
-      >
-        <source src={video.src} type="video/mp4" />
-      </video>
-      <figcaption className="text-graphite mt-3 max-w-3xl text-sm">{video.caption}</figcaption>
-    </figure>
   );
 }

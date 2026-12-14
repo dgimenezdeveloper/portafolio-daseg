@@ -34,6 +34,11 @@ export const en: Dict = {
     ],
     photoAlt: "Darío Giménez",
   },
+  promo: {
+    title: "MargenX in 1 minute",
+    body: "The product I designed and built end to end: exact cost per recipe, alerts when an ingredient goes up and a weekly profit report.",
+    cta: "See the full case",
+  },
   demo: {
     badge: "Live demo",
     sample: "Sample data",

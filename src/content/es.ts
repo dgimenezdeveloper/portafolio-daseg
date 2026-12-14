@@ -34,6 +34,11 @@ export const es: Dict = {
     ],
     photoAlt: "Darío Giménez",
   },
+  promo: {
+    title: "MargenX en 1 minuto",
+    body: "El producto que diseñé y programé de punta a punta: costo exacto por receta, alertas cuando sube un insumo y reporte semanal de ganancia.",
+    cta: "Ver el caso completo",
+  },
   demo: {
     badge: "Demo en vivo",
     sample: "Datos de ejemplo",

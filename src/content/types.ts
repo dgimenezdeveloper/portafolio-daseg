@@ -66,6 +66,8 @@ export interface Dict {
     facts: { label: string; value: string }[];
     photoAlt: string;
   };
+  /** Franja debajo del hero con la promo de MargenX. */
+  promo: { title: string; body: string; cta: string };
   demo: {
     badge: string;
     sample: string;
