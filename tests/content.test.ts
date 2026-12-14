@@ -49,9 +49,9 @@ describe("paridad de works entre idiomas", () => {
     }
   });
 
-  it("toda captura referenciada existe en public/", () => {
+  it("toda captura y todo video referenciados existen en public/", () => {
     const missing = [...es.works, ...en.works]
-      .flatMap((w) => w.shots.map((s) => s.src))
+      .flatMap((w) => [...w.shots.map((s) => s.src), ...(w.video ? [w.video.src, w.video.poster] : [])])
       .filter((src) => !existsSync(path.resolve(import.meta.dirname, "../public", "." + src)));
     expect(missing).toEqual([]);
   });

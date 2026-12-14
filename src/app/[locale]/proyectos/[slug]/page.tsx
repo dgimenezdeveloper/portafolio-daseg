@@ -106,6 +106,28 @@ export default async function WorkPage({ params }: Props) {
         </section>
       )}
 
+      {work.video && (
+        <section className="mt-16" aria-labelledby="video-title">
+          <h2 id="video-title" className="h3">
+            {t.record.video}
+          </h2>
+          <figure className="mt-6">
+            <video
+              controls
+              playsInline
+              preload="none"
+              poster={work.video.poster}
+              width={work.video.width}
+              height={work.video.height}
+              className="border-rule bg-surface aspect-video h-auto w-full rounded-xl border"
+            >
+              <source src={work.video.src} type="video/mp4" />
+            </video>
+            <figcaption className="text-graphite mt-3 max-w-3xl text-sm">{work.video.caption}</figcaption>
+          </figure>
+        </section>
+      )}
+
       {work.shots.length > 0 && (
         <section className="mt-16 grid gap-x-8 gap-y-12 md:grid-cols-2">
           {work.shots.map((shot, i) => (

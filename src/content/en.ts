@@ -56,7 +56,7 @@ export const en: Dict = {
     },
     alertLive: "Alert: {recipe} dropped to a {m} margin, below the {min} minimum.",
     reset: "Reset",
-    viewCase: "See the MargenX case",
+    viewCase: "See the case and video demo",
   },
   services: {
     title: "What I can build for your company",
@@ -143,6 +143,7 @@ export const en: Dict = {
     ndaNote:
       "Under confidentiality I don't show screenshots or name the client. The diagram summarizes the architecture I defined.",
     diagramTitle: "High-level architecture",
+    video: "Live demo",
   },
   stack: {
     title: "What I work with",
@@ -438,6 +439,14 @@ export const en: Dict = {
           height: 843,
         },
       ],
+      video: {
+        src: "/work/margenx/demo.mp4",
+        poster: "/work/margenx/demo-poster.webp",
+        width: 1920,
+        height: 1080,
+        caption:
+          "A 3-minute walkthrough of MargenX with demo data: a price list arrives by email, the system recalculates costs, flags products that fell below the margin and suggests a cheaper supplier.",
+      },
       links: { live: "https://dev.margenx.tech", repo: "https://github.com/dgimenezdeveloper/margenx" },
       period: "2026",
     },

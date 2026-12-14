@@ -24,6 +24,8 @@ export interface Work {
   next?: string;
   stack: string[];
   shots: Shot[];
+  /** Video alojado en public/work/<slug>/ (MP4 H.264 con faststart) y su portada. */
+  video?: { src: string; poster: string; width: number; height: number; caption: string };
   links?: { live?: string; repo?: string; demo?: string };
   nda?: boolean;
   period: string;
@@ -101,6 +103,7 @@ export interface Dict {
     talk: string;
     ndaNote: string;
     diagramTitle: string;
+    video: string;
   };
   stack: { title: string; intro: string; groups: { name: string; items: string[] }[] };
   path: {

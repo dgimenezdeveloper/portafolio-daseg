@@ -56,7 +56,7 @@ export const es: Dict = {
     },
     alertLive: "Alerta: {recipe} quedó con margen {m}, debajo del mínimo de {min}.",
     reset: "Restablecer",
-    viewCase: "Ver el caso MargenX",
+    viewCase: "Ver el caso y la demo en video",
   },
   services: {
     title: "Qué puedo hacer por tu empresa",
@@ -143,6 +143,7 @@ export const es: Dict = {
     ndaNote:
       "Por confidencialidad no muestro capturas ni el nombre del cliente. El diagrama resume la arquitectura que definí.",
     diagramTitle: "Arquitectura general",
+    video: "Demo en vivo",
   },
   stack: {
     title: "Con qué trabajo",
@@ -442,6 +443,14 @@ export const es: Dict = {
           height: 843,
         },
       ],
+      video: {
+        src: "/work/margenx/demo.mp4",
+        poster: "/work/margenx/demo-poster.webp",
+        width: 1920,
+        height: 1080,
+        caption:
+          "Recorrido de 3 minutos por MargenX con datos de demo: llega una lista de precios por mail, el sistema recalcula los costos, avisa qué productos quedaron debajo del margen y sugiere un proveedor más barato.",
+      },
       links: { live: "https://dev.margenx.tech", repo: "https://github.com/dgimenezdeveloper/margenx" },
       period: "2026",
     },
