@@ -6,7 +6,7 @@ export const site = {
   url: siteUrl.replace(/\/$/, ""),
   name: "Darío Giménez",
   fullName: "Darío Sebastián Giménez",
-  email: "dgimenez.developer@gmail.com",
+  email: "contacto@dariogimenez.dev",
   // Número personal (trabajo propio fuera de Folkode). El de Folkode es otro y no va acá.
   whatsapp: "5491169695436",
   phone: "+54 9 11 6969-5436",

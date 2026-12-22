@@ -1,0 +1,21 @@
+# Portfolio en el VPS: un solo contenedor detrás del Nginx del host.
+# Escucha solo en 127.0.0.1:3040 (libre: no choca con los puertos que ya usa el VPS).
+# Uso: cp .env.example .env.production, completar, y `docker compose up -d --build`.
+services:
+  portfolio:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://dariogimenez.dev}
+        NEXT_PUBLIC_UMAMI_WEBSITE_ID: ${NEXT_PUBLIC_UMAMI_WEBSITE_ID:-}
+        NEXT_PUBLIC_UMAMI_DOMAINS: ${NEXT_PUBLIC_UMAMI_DOMAINS:-dariogimenez.dev}
+    image: portafolio-daseg:latest
+    container_name: portafolio-daseg
+    restart: unless-stopped
+    env_file: .env.production
+    ports:
+      - "127.0.0.1:3040:3000"
+    deploy:
+      resources:
+        limits:
+          memory: 512M
