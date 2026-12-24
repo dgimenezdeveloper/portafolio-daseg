@@ -4,6 +4,10 @@ import { useActionState, useEffect, useRef } from "react";
 import { sendContact, type ContactState } from "@/app/[locale]/actions";
 import type { Dict } from "@/content";
 import { HONEYPOT_FIELD } from "@/lib/contact/schema";
+import { Turnstile } from "./Turnstile";
+
+// Clave pública de Turnstile (se incrusta en el build). Sin ella no se muestra el widget.
+const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY ?? "";
 
 const fieldClass =
   "mt-1.5 block w-full rounded-md border border-rule bg-surface px-3.5 py-2.5 text-ink placeholder:text-graphite/70 aria-[invalid=true]:border-alert";
@@ -71,7 +75,13 @@ export function ContactForm({
           role="alert"
           className="border-alert bg-alert-wash rounded-md border px-4 py-3"
         >
-          {err.reason === "fields" ? t.errorFields : err.reason === "rate" ? t.errorRate : t.errorGeneric}
+          {err.reason === "fields"
+            ? t.errorFields
+            : err.reason === "rate"
+              ? t.errorRate
+              : err.reason === "captcha"
+                ? t.errorCaptcha
+                : t.errorGeneric}
         </div>
       )}
 
@@ -188,6 +198,8 @@ export function ContactForm({
           </p>
         )}
       </div>
+
+      {TURNSTILE_SITE_KEY && <Turnstile siteKey={TURNSTILE_SITE_KEY} locale={locale} resetKey={state} />}
 
       <div>
         <button

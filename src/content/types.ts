@@ -150,6 +150,7 @@ export interface Dict {
       sentBody: string;
       errorGeneric: string;
       errorRate: string;
+      errorCaptcha: string;
       errorFields: string;
     };
     direct: string;

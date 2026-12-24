@@ -15,13 +15,34 @@ export const contactSchema = z.object({
 
 export type ContactInput = z.infer<typeof contactSchema>;
 
-/** Antispam sin captchas: campo trampa + tiempo mínimo de llenado. */
+/**
+ * Primera barrera antispam, antes de Turnstile: campo trampa + tiempo mínimo de llenado.
+ * Con Turnstile activo el formulario ya necesita JS, así que una marca de tiempo ausente
+ * (bot que postea directo a la acción) también cuenta como bot.
+ */
 export const HONEYPOT_FIELD = "website";
 export const MIN_FILL_MS = 2500;
 
-export function isLikelyBot(honeypot: string | null, startedAt: number | null, now = Date.now()) {
+export function isLikelyBot(
+  honeypot: string | null,
+  startedAt: number | null,
+  now = Date.now(),
+  requireTimestamp = false,
+) {
   if (honeypot && honeypot.trim() !== "") return true;
-  // Sin JS no hay marca de tiempo: dependemos solo del honeypot.
-  if (!startedAt || !Number.isFinite(startedAt)) return false;
+  if (!startedAt || !Number.isFinite(startedAt)) return requireTimestamp;
+  // Una marca en el futuro también da negativo: no la generó el formulario.
   return now - startedAt < MIN_FILL_MS;
+}
+
+/**
+ * Spam de campañas masivas: traen un link para "darse de baja", algo que nadie que escribe
+ * de verdad por un formulario de contacto incluye. Regla angosta a propósito para no perder
+ * consultas reales.
+ */
+const UNSUBSCRIBE = /\b(unsubscribe|opt[\s-]?out|darse de baja|darte de baja|desuscrib)/i;
+const URL_RE = /https?:\/\/|www\./i;
+
+export function looksLikeBulkSpam(message: string) {
+  return UNSUBSCRIBE.test(message) && URL_RE.test(message);
 }
