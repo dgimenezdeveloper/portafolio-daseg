@@ -1,5 +1,6 @@
-import { describe, expect, it } from "vitest";
-import { contactSchema, isLikelyBot, MIN_FILL_MS } from "@/lib/contact/schema";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { contactSchema, isLikelyBot, looksLikeBulkSpam, MIN_FILL_MS } from "@/lib/contact/schema";
+import { turnstileEnabled, verifyTurnstile } from "@/lib/contact/turnstile";
 import { clientIp, createRateLimiter } from "@/lib/contact/rate-limit";
 import { escapeHtml, renderEmail } from "@/lib/contact/email";
 
@@ -41,6 +42,65 @@ describe("isLikelyBot", () => {
   });
   it("sin JS (sin marca de tiempo) depende solo del honeypot", () => {
     expect(isLikelyBot("", null, now)).toBe(false);
+  });
+  it("con Turnstile activo, sin marca de tiempo es bot", () => {
+    expect(isLikelyBot("", null, now, true)).toBe(true);
+    expect(isLikelyBot("", NaN, now, true)).toBe(true);
+  });
+  it("una marca de tiempo en el futuro es bot", () => {
+    expect(isLikelyBot("", now + 60_000, now)).toBe(true);
+  });
+});
+
+describe("looksLikeBulkSpam", () => {
+  it("descarta campañas con link para darse de baja", () => {
+    const spam =
+      "Hi, is your site paying a lot for ads? Plans start at $49. If you're not interested, unsubscribe here: https://ejemplo.test/unsubscribe.php?d=x";
+    expect(looksLikeBulkSpam(spam)).toBe(true);
+    expect(looksLikeBulkSpam("Si no te interesa, podés darte de baja en www.ejemplo.test")).toBe(true);
+  });
+  it("deja pasar consultas reales, aunque tengan links", () => {
+    expect(looksLikeBulkSpam("Hola, quiero un sistema como el de https://ejemplo.test para mi negocio.")).toBe(false);
+    expect(looksLikeBulkSpam("Necesito que los clientes puedan darse de baja del newsletter en mi web.")).toBe(false);
+  });
+});
+
+describe("verifyTurnstile", () => {
+  afterEach(() => vi.unstubAllEnvs());
+  const reply = (data: unknown) => vi.fn(async () => new Response(JSON.stringify(data))) as unknown as typeof fetch;
+
+  it("sin secret queda desactivado y no llama a Cloudflare", async () => {
+    vi.stubEnv("TURNSTILE_SECRET_KEY", "");
+    const f = reply({ success: true });
+    expect(turnstileEnabled()).toBe(false);
+    expect((await verifyTurnstile(null, "1.1.1.1", f)).ok).toBe(true);
+    expect(f).not.toHaveBeenCalled();
+  });
+
+  it("con secret exige token y lo valida en el servidor", async () => {
+    vi.stubEnv("TURNSTILE_SECRET_KEY", "secreto");
+    expect(turnstileEnabled()).toBe(true);
+    expect((await verifyTurnstile(null, "1.1.1.1", reply({ success: true }))).ok).toBe(false);
+
+    const ok = reply({ success: true, action: "contact" });
+    expect((await verifyTurnstile("token", "1.1.1.1", ok)).ok).toBe(true);
+    const [, init] = (ok as unknown as ReturnType<typeof vi.fn>).mock.calls[0] as [string, RequestInit];
+    const sent = init.body as URLSearchParams;
+    expect(sent.get("secret")).toBe("secreto");
+    expect(sent.get("response")).toBe("token");
+    expect(sent.get("remoteip")).toBe("1.1.1.1");
+  });
+
+  it("rechaza tokens inválidos, de otra acción o si Cloudflare no responde", async () => {
+    vi.stubEnv("TURNSTILE_SECRET_KEY", "secreto");
+    const bad = await verifyTurnstile("t", "x", reply({ success: false, "error-codes": ["invalid-input-response"] }));
+    expect(bad).toEqual({ ok: false, reason: "invalid-input-response" });
+    expect((await verifyTurnstile("t", "x", reply({ success: true, action: "otra" }))).ok).toBe(false);
+    const down = vi.fn(async () => {
+      throw new Error("timeout");
+    }) as unknown as typeof fetch;
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    expect((await verifyTurnstile("t", "x", down)).ok).toBe(false);
   });
 });
 
