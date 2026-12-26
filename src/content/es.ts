@@ -260,6 +260,8 @@ export const es: Dict = {
       sentBody: "Gracias. Te respondo a la brevedad al email que dejaste.",
       errorGeneric: "No se pudo enviar el mensaje. Probá de nuevo o escribime por WhatsApp.",
       errorRate: "Recibí varios mensajes seguidos desde tu conexión. Esperá unos minutos o escribime por WhatsApp.",
+      errorCaptcha:
+        "No se pudo verificar que no seas un robot. Esperá que termine la verificación y probá de nuevo, o escribime por WhatsApp.",
       errorFields: "Revisá los campos marcados.",
     },
     direct: "Contacto directo",

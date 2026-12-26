@@ -257,6 +257,8 @@ export const en: Dict = {
       errorGeneric: "The message couldn't be sent. Try again or message me on WhatsApp.",
       errorRate:
         "Several messages arrived from your connection in a row. Wait a few minutes or message me on WhatsApp.",
+      errorCaptcha:
+        "The anti-bot check couldn't be completed. Wait for the check to finish and try again, or message me on WhatsApp.",
       errorFields: "Check the highlighted fields.",
     },
     direct: "Direct contact",
